@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中学数学 図形⑤ 相似と計量｜GAMBA 江原予備校</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1f3a68;--ink:#222a3a;--accent:#f08a24;--soft:#f4f7fc;--line:#d5deee;--ok:#1b9e5a;--ng:#d6455d;--hint:#fff7e0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"BIZ UDGothic","BIZ UDPGothic","Meiryo","Hiragino Kaku Gothic ProN","Noto Sans CJK JP",sans-serif;color:var(--ink);background:#eef2f9;line-height:1.85;font-size:17px}
+header{background:linear-gradient(135deg,#1f3a68,#2e5aa8);color:#fff;padding:26px 16px 22px;text-align:center}
+header .sub{font-size:14px;opacity:.85;letter-spacing:.08em}
+header h1{margin:6px 0 4px;font-size:30px;letter-spacing:.04em}
+header p{margin:6px auto 0;max-width:780px;font-size:15px;opacity:.95}
+nav{position:sticky;top:0;z-index:20;background:#fff;border-bottom:2px solid var(--line);padding:6px 8px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+nav a{font-size:14px;text-decoration:none;color:var(--navy);background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:3px 12px}
+nav a:hover{background:#e3ecff}
+#prog{position:absolute;left:0;bottom:-2px;height:4px;background:var(--accent);width:0;transition:width .4s}
+main{max-width:1000px;margin:0 auto;padding:14px 12px 80px}
+section.ch{background:#fff;border-radius:16px;margin:22px 0;padding:18px 18px 26px;box-shadow:0 3px 14px rgba(30,60,120,.10)}
+h2{margin:0 0 4px;font-size:24px;color:var(--navy);border-left:8px solid var(--accent);padding-left:12px}
+h3{margin:26px 0 8px;font-size:19px;color:#fff;background:var(--navy);display:inline-block;padding:2px 14px;border-radius:8px}
+h3.pr{background:#2e8b57}h3.ck{background:#7a4ea8}h3.jj{background:#c2571a}
+.lead{background:var(--soft);border-radius:12px;padding:10px 14px;margin:10px 0}
+.key{background:#fff3d6;border:2px solid var(--accent);border-radius:12px;padding:8px 14px;font-weight:700;margin:12px 0;font-size:18px}
+.method{background:#eaf7ef;border:2px dashed #2e9d62;border-radius:12px;padding:8px 14px;margin:12px 0;font-size:16px}
+.card{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:12px 0;background:#fff}
+.exh{display:inline-block;background:var(--accent);color:#fff;font-weight:700;border-radius:6px;padding:0 10px;margin-right:6px}
+.q{font-weight:700;margin:4px 0 8px}
+.two{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.figbox{flex:1 1 300px;max-width:430px;background:#fbfcff;border:1px solid var(--line);border-radius:10px;padding:4px}
+.side{flex:1 1 300px;min-width:260px}
+.figbox:empty{display:none}
+svg.fig{width:100%;height:auto;display:block}
+.st{background:var(--soft);border-left:5px solid var(--navy);border-radius:8px;padding:5px 10px;margin:6px 0;font-size:16px}
+.st.new{animation:pop .45s ease;background:#fff7e0;border-left-color:var(--accent)}
+.st .no{display:inline-block;width:22px;height:22px;line-height:22px;text-align:center;border-radius:50%;background:var(--navy);color:#fff;font-size:13px;margin-right:6px}
+.st.ans{background:#e5f6ec;border-left-color:var(--ok);font-weight:700}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ctl{margin:8px 0;display:flex;gap:8px;flex-wrap:wrap}
+button{font-family:inherit;font-size:16px;border:0;border-radius:10px;padding:7px 16px;cursor:pointer;background:var(--navy);color:#fff}
+button:hover{filter:brightness(1.12)}
+button.sub2{background:#8190a9}
+button:disabled{opacity:.45;cursor:default}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.bp{flex:1 1 auto;border:2px solid #556;border-radius:8px;padding:3px 6px;background:var(--c);min-width:70px}
+.bp .cells{display:flex;flex-wrap:wrap;gap:2px}
+.bp .cells i{display:block;width:16px;height:16px;background:#fff;border:1.5px solid #556;border-radius:3px}
+.bp .bt{font-size:13px;margin-top:2px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:8px 0}
+.opts button{background:#fff;color:var(--ink);border:2px solid var(--line);font-size:17px;padding:9px 8px}
+.opts button:hover{border-color:var(--navy);background:#eef3ff}
+.opts button.ok{background:#d9f5e5;border-color:var(--ok);color:#0b6b3a;font-weight:700}
+.opts button.ng{background:#fde2e7;border-color:var(--ng);color:#9a1f35;text-decoration:line-through}
+.fb{min-height:28px;font-weight:700}
+.fb.ok{color:var(--ok)}.fb.ng{color:var(--ng)}
+.pcard{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;background:#fff}
+.pcard.done{border-color:var(--ok);background:#f6fcf8}
+.pcard .lb{display:inline-block;background:#2e8b57;color:#fff;font-size:14px;border-radius:6px;padding:0 9px;margin-right:6px}
+.pcard .lb.c{background:#7a4ea8}.pcard .lb.j{background:#c2571a}
+.gmsg{margin:8px 0;padding:8px 14px;border-radius:12px;font-weight:700;display:none}
+.gmsg.show{display:block;background:#fff0f4;border:2px solid #ff8fb1;color:#a01d4d}
+.wd{background:#f3f8ff;border:2px solid #b9d0f5;border-radius:14px;padding:10px 14px;margin:12px 0}
+.wd label{font-weight:700}
+.wd input[type=range]{width:min(100%,320px);vertical-align:middle}
+.wd .big{font-size:20px;font-weight:700;color:var(--navy)}
+.pill{display:inline-block;border:2px solid var(--navy);border-radius:20px;padding:0 12px;margin:2px;background:#fff;cursor:pointer;font-size:15px}
+.pill.on{background:var(--navy);color:#fff}
+.sc{font-size:22px;font-weight:700;color:var(--navy)}
+canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:99}
+footer{text-align:center;color:#667;font-size:13px;padding:20px}
+@media(max-width:600px){body{font-size:16px}header h1{font-size:24px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="sub">GAMBA 中学数学 ／ 図形⑤</div>
+  <h1>相似と計量</h1>
+  <p>相似な図形の「面積・表面積・体積」の比を学びます。<br>むずかしい式はいりません。<b>いちばん小さい図形を「1」にして、となりの図形から少しずつ</b>考えていきましょう。</p>
+  <div id="meta" style="font-size:13px;margin-top:8px;opacity:.85">江原予備校</div>
+</header>
+<nav id="nav"><div id="prog"></div></nav>
+<main id="main"></main>
+<footer>© 江原予備校　GAMBAシステム　／　図形⑤ 相似と計量</footer>
+<canvas id="cf"></canvas>
+<script>
+/* ===== 図形ライブラリ ===== */
+const PAL=['#ffe08a','#a9dcff','#ffc2cf','#c3f0bd','#dccbff','#ffd3a6'];
+const lerp=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+const cen=p=>[p.reduce((s,q)=>s+q[0],0)/p.length,p.reduce((s,q)=>s+q[1],0)/p.length];
+const P2=p=>p.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ');
+const inter=(p1,p2,p3,p4)=>{const d=(p1[0]-p2[0])*(p3[1]-p4[1])-(p1[1]-p2[1])*(p3[0]-p4[0]);const a=p1[0]*p2[1]-p1[1]*p2[0],b=p3[0]*p4[1]-p3[1]*p4[0];return[(a*(p3[0]-p4[0])-(p1[0]-p2[0])*b)/d,(a*(p3[1]-p4[1])-(p1[1]-p2[1])*b)/d]};
+const U=n=>{if(Math.abs(n-Math.round(n))<1e-9)return String(Math.round(n));for(const d of [2,4,5,10]){const v=n*d;if(Math.abs(v-Math.round(v))<1e-9&&d<=10&&(d==2||d==4||d==5||d==10))return String(+n.toFixed(2))}for(let d=3;d<=12;d++){const v=n*d;if(Math.abs(v-Math.round(v))<1e-9)return Math.round(v)+'/'+d}return String(+n.toFixed(2))};
+const svg=(w,h,inner)=>`<svg class="fig" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" font-family="BIZ UDGothic,Meiryo,sans-serif">${inner}</svg>`;
+const poly=(p,f,sw=1.6,dash='')=>`<polygon points="${P2(p)}" fill="${f}" stroke="#334" stroke-width="${sw}" ${dash?`stroke-dasharray="${dash}"`:''} stroke-linejoin="round"/>`;
+const ln=(a,b,c='#334',w=1.6,dash='')=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c}" stroke-width="${w}" ${dash?`stroke-dasharray="${dash}"`:''}/>`;
+const tx=(p,s,o={})=>`<text x="${p[0].toFixed(1)}" y="${(p[1]+(o.dy??5)).toFixed(1)}" text-anchor="${o.a||'middle'}" font-size="${o.s||16}" font-weight="${o.w||400}" fill="${o.c||'#222'}" ${o.halo?'stroke="#fff" stroke-width="3" paint-order="stroke"':''}>${s}</text>`;
+const lab=(p,s,c='#b00020',sz=17)=>s===undefined||s===null||s===''?'':tx(p,s,{c,s:sz,w:700,halo:1});
+const vname=(p,s,dx=0,dy=0)=>tx([p[0]+dx,p[1]+dy],s,{s:15,w:700,c:'#1f3a68',halo:1});
+
+/* 底辺に平行な線で切った三角形。ts=頂点Aからの割合の配列。L=各領域のラベル */
+function figTri(ts,L=[],names=[['D','E'],['F','G']]){
+  const A=[170,26],B=[30,194],C=[310,194];
+  const TT=[0,...ts,1];const Pt=(t,V)=>lerp(A,V,t);
+  const R=[[A,Pt(TT[1],B),Pt(TT[1],C)]];
+  for(let i=1;i<TT.length-1;i++)R.push([Pt(TT[i],B),Pt(TT[i+1],B),Pt(TT[i+1],C),Pt(TT[i],C)]);
+  let s='';R.forEach((r,i)=>s+=poly(r,PAL[i%6]));
+  R.forEach((r,i)=>{const c=cen(r);if(r.length==3)c[1]+=14;s+=lab(c,L[i])});
+  s+=vname(A,'A',0,-8)+vname(B,'B',-12,12)+vname(C,'C',12,12);
+  ts.forEach((t,i)=>{const l=Pt(t,B),r=Pt(t,C);s+=vname(l,names[i][0],-14,0)+vname(r,names[i][1],14,0)});
+  return svg(340,222,s);
+}
+/* 中点連結・DE//BC で DC と EB が交わる図。t=AD/AB。L=[ADE,DFE,DFB,EFC,FBC]、X=交点名 */
+function figCross(t,L=[],X='F'){
+  const A=[170,26],B=[30,194],C=[310,194],D=lerp(A,B,t),E=lerp(A,C,t),F=inter(D,C,E,B);
+  const R=[[A,D,E],[D,F,E],[D,B,F],[E,F,C],[F,B,C]];
+  let s='';R.forEach((r,i)=>s+=poly(r,PAL[i]));
+  R.forEach((r,i)=>s+=lab(cen(r),L[i]));
+  s+=vname(A,'A',0,-8)+vname(B,'B',-12,12)+vname(C,'C',12,12)+vname(D,'D',-14,0)+vname(E,'E',14,0)+vname(F,X,16,3);
+  return svg(340,222,s);
+}
+/* BD:DC=m:n、AE:ED=p:q。L=[AEC,EDC,ABD] */
+function figBD(m,n,p,q,L=[]){
+  const A=[150,26],B=[30,194],C=[310,194],D=lerp(B,C,m/(m+n)),E=lerp(A,D,p/(p+q));
+  const R=[[A,E,C],[E,D,C],[A,B,D]];
+  let s='';R.forEach((r,i)=>s+=poly(r,PAL[[0,2,1][i]]));
+  R.forEach((r,i)=>s+=lab(cen(r),L[i]));
+  s+=vname(A,'A',0,-8)+vname(B,'B',-12,12)+vname(C,'C',12,12)+vname(D,'D',0,18)+vname(E,'E',-14,0);
+  return svg(340,222,s);
+}
+/* あやめ型 AB//DC。相似比 a:b。L=[OAB,OCD] */
+function figBow(a,b,L=[],sd={}){
+  const cx=170,w=250,m=Math.max(a,b),wa=w*a/m,wb=w*b/m,y0=36,y1=176,oy=y0+(y1-y0)*a/(a+b);
+  const A=[cx-wa/2,y0],B=[cx+wa/2,y0],D=[cx-wb/2,y1],C=[cx+wb/2,y1],O=[cx,oy];
+  let s=poly([O,A,B],PAL[0])+poly([O,D,C],PAL[1])+poly([O,A,D],'#f4f6fb',1.2)+poly([O,B,C],'#f4f6fb',1.2);
+  s+=lab(cen([O,A,B]),L[0])+lab(cen([O,D,C]),L[1]);
+  s+=vname(A,'A',-10,-6)+vname(B,'B',10,-6)+vname(D,'D',-10,16)+vname(C,'C',10,16)+vname(O,'O',16,0);
+  if(sd.ab)s+=tx([cx,y0-12],sd.ab,{c:'#0a6',w:700});
+  if(sd.cd)s+=tx([cx,y1+22],sd.cd,{c:'#0a6',w:700});
+  return svg(340,214,s);
+}
+/* 長方形ABCD。DE:EC=1:k。L=[DFE,DAF,ABF,FBCE] */
+function figRect(k,L=[]){
+  const A=[40,26],D=[300,26],B=[40,186],C=[300,186],E=lerp(D,C,1/(1+k)),F=inter(A,E,B,D);
+  const R=[[D,F,E],[D,A,F],[A,B,F],[F,B,C,E]];
+  let s='';R.forEach((r,i)=>s+=poly(r,PAL[i]));
+  R.forEach((r,i)=>s+=lab(cen(r),L[i]));
+  s+=vname(A,'A',-12,-6)+vname(D,'D',12,-6)+vname(B,'B',-12,16)+vname(C,'C',12,16)+vname(E,'E',14,0)+vname(F,'F',0,-12);
+  return svg(340,214,s);
+}
+/* 平行四辺形ABCD。X は BC 上（B から p の位置）、Y は AX の延長と DC の延長の交点。L=[ABX,AXCD,XCY] */
+function figPara(p,nm={X:'E',Y:'F'},L=[]){
+  const A=[90,24],D=[310,24],B=[30,150],C=[250,150],X=lerp(B,C,p),Y=inter(A,X,D,C);
+  const R=[[A,B,X],[A,X,C,D],[X,C,Y]];
+  let s='';R.forEach((r,i)=>s+=poly(r,PAL[[0,1,2][i]]));
+  s+=ln(C,Y,'#334',1.6,'4 3');
+  R.forEach((r,i)=>s+=lab(cen(r),L[i]));
+  s+=vname(A,'A',-10,-6)+vname(D,'D',10,-6)+vname(B,'B',-12,14)+vname(C,'C',14,10)+vname(X,nm.X,0,-12)+vname(Y,nm.Y,14,12);
+  return svg(340,Math.max(190,Y[1]+30),s);
+}
+/* 回転体：平面図（左）と立体（右）。rs,rb=小・大の半径、hs,hb=頂点Oからの高さ */
+function figRot(rs,rb,hs,hb,nm,L={}){
+  const sc=Math.min(150/hb,110/rb),O=[50,24],yD=24+hs*sc,yC=24+hb*sc;
+  const Dp=[50,yD],Cp=[50,yC],Ap=[50+rs*sc,yD],Bp=[50+rb*sc,yC];
+  let s='';
+  s+=poly([O,Ap,Dp],'#f0f0f0',1.4,'5 4')+poly([Dp,Ap,Bp,Cp],PAL[0],1.8);
+  if(L.showO)s+=ln(O,Ap,'#c33',1.6,'5 4')+vname(O,'O',-12,0);
+  s+=ln([50,14],[50,yC+8],'#789',1.4,'8 3 2 3');
+  s+=vname(Dp,nm.top,-12,0)+vname(Cp,nm.bot,-12,8)+vname(Ap,nm.rt,10,-4)+vname(Bp,nm.rb,12,10);
+  if(L.rs)s+=tx([(50+Ap[0])/2,yD-8],L.rs,{c:'#0a6',w:700,s:14});
+  if(L.rb)s+=tx([(50+Bp[0])/2,yC+22],L.rb,{c:'#0a6',w:700,s:14});
+  if(L.dc)s+=tx([30,(yD+yC)/2],L.dc,{c:'#0a6',w:700,s:14,a:'end'});
+  if(L.od)s+=tx([30,(24+yD)/2],L.od,{c:'#c33',w:700,s:14,a:'end'});
+  s=`<g transform="translate(40,0)">${s}</g>`;
+  /* 立体 */
+  const cx=270,rxB=rb*sc*0.62,rxS=rs*sc*0.62,rb2=rxB*.24,rs2=rxS*.24;
+  const apex=[cx,24],lb=[cx-rxB,yC],rr=[cx+rxB,yC],ls=[cx-rxS,yD],rs_=[cx+rxS,yD];
+  s+=`<path d="M${lb} L${ls} A${rxS} ${rs2} 0 0 0 ${rs_} L${rr} A${rxB} ${rb2} 0 0 1 ${lb} Z" fill="${PAL[0]}" stroke="#334" stroke-width="1.6"/>`;
+  s+=`<path d="M${ls} L${apex} L${rs_} A${rxS} ${rs2} 0 0 1 ${ls} Z" fill="#f0f0f0" stroke="#334" stroke-width="1.2" stroke-dasharray="5 4"/>`;
+  s+=`<ellipse cx="${cx}" cy="${yC}" rx="${rxB}" ry="${rb2}" fill="none" stroke="#334" stroke-width="1.2" stroke-dasharray="3 3"/>`;
+  s+=tx([cx,yC+rb2+24],'できる立体',{s:13,c:'#556'});
+  return svg(340,Math.max(214,yC+50),s);
+}
+/* 立方体の切断。L={showO} */
+function figCut(L={}){
+  const B=[170,152],A=[90,112],C=[250,112],D=[170,72],dz=[0,100];
+  const dn=p=>[p[0],p[1]+dz[1]];
+  const E=dn(A),F=dn(B),G=dn(C),H=dn(D);
+  const P=lerp(A,B,.5),Q=lerp(B,C,.5),O=[B[0],B[1]-dz[1]];
+  let s='';
+  s+=poly([A,B,C,D],'#fdfdfd',1.4)+poly([A,B,F,E],'#fff',1.4)+poly([B,C,G,F],'#f2f2f2',1.4);
+  s+=ln(D,H,'#999',1.2,'4 3')+ln(E,H,'#999',1.2,'4 3')+ln(H,G,'#999',1.2,'4 3');
+  s+=poly([E,P,Q,G],'rgba(255,190,90,.55)',1.8);
+  s+=poly([P,B,Q],'rgba(120,200,255,.75)',1.6)+poly([E,F,G],'rgba(190,230,170,.45)',1.0,'3 3');
+  if(L.showO){s+=ln(P,O,'#c33',1.6,'5 4')+ln(Q,O,'#c33',1.6,'5 4')+ln(B,O,'#c33',1.6,'5 4')+ln(E,P,'#c33',1.6)+ln(G,Q,'#c33',1.6)+vname(O,'O',0,-8)}
+  s+=vname(A,'A',-12,-4)+vname(B,'B',0,-10)+vname(C,'C',12,-4)+vname(D,'D',14,-2)+vname(E,'E',-12,10)+vname(F,'F',0,18)+vname(G,'G',12,10)+vname(P,'P',-6,-10)+vname(Q,'Q',8,-10);
+  if(L.s)s+=tx([8,268],L.s,{c:'#0a6',w:700,s:14,a:'start'});
+  return svg(340,276,s);
+}
+/* 相似な立体 2つ。kind: cyl|cone|cube|sphere|pyr */
+function figSolids(kind,a,b,L={}){
+  const m=Math.max(a,b),H=130,y=156;
+  const draw=(cx,s,col)=>{
+    const rx=s*.3,ry=s*.08;let o='';
+    if(kind=='cyl')o=`<path d="M${cx-rx} ${y-s} L${cx-rx} ${y} A${rx} ${ry} 0 0 0 ${cx+rx} ${y} L${cx+rx} ${y-s} Z" fill="${col}" stroke="#334" stroke-width="1.6"/><ellipse cx="${cx}" cy="${y-s}" rx="${rx}" ry="${ry}" fill="#fff" stroke="#334" stroke-width="1.6"/>`;
+    if(kind=='cone')o=`<path d="M${cx} ${y-s} L${cx-rx*1.2} ${y} A${rx*1.2} ${ry*1.2} 0 0 0 ${cx+rx*1.2} ${y} Z" fill="${col}" stroke="#334" stroke-width="1.6"/>`;
+    if(kind=='cube'){const w=s*.7,d=s*.3;o=poly([[cx-w/2,y-w],[cx+w/2,y-w],[cx+w/2,y],[cx-w/2,y]],col)+poly([[cx-w/2,y-w],[cx+w/2,y-w],[cx+w/2+d,y-w-d],[cx-w/2+d,y-w-d]],'#fff')+poly([[cx+w/2,y-w],[cx+w/2+d,y-w-d],[cx+w/2+d,y-d],[cx+w/2,y]],'#dde')}
+    if(kind=='sphere')o=`<circle cx="${cx}" cy="${y-s/2}" r="${s/2}" fill="${col}" stroke="#334" stroke-width="1.6"/><ellipse cx="${cx}" cy="${y-s/2}" rx="${s/2}" ry="${s*.12}" fill="none" stroke="#334" stroke-dasharray="4 3"/>`;
+    if(kind=='pyr'){const w=s*.9,P0=[cx-w/2,y],P1=[cx+w/2,y],P2=[cx+w*.15,y-s*.22],T=[cx-w*.05,y-s];o=poly([P0,P1,P2],col,1.2)+poly([T,P0,P1],col)+ln(T,P2,'#334',1.4,'4 3')+ln(P0,P2,'#334',1.2,'4 3')+ln(P1,P2,'#334',1.2,'4 3')}
+    return o;
+  };
+  const s1=H*a/m,s2=H*b/m;
+  let s=draw(95,s1,PAL[0])+draw(250,s2,PAL[1]);
+  s+=tx([95,y+30],'立体 P',{w:700,c:'#1f3a68'})+tx([250,y+30],'立体 P′',{w:700,c:'#1f3a68'});
+  if(L.p)s+=tx([95,y+52],L.p,{c:'#b00020',w:700,s:15});
+  if(L.q)s+=tx([250,y+52],L.q,{c:'#b00020',w:700,s:15});
+  if(L.r)s+=tx([170,18],L.r,{c:'#0a6',w:700,s:15});
+  return svg(340,230,s);
+}
+/* 円すいの器（頂点O が下）。f=水面の高さ(頂点からの割合)。L={a,i} */
+function figWater(f,L={}){
+  const cx=170,rx=100,ry=16,top=30,bot=184,H=bot-top;
+  const y=bot-H*f,r=rx*f,ryy=ry*f,Ap=[cx-rx,top],Bp=[cx+rx,top],O=[cx,bot],Pp=[cx-r,y],Qp=[cx+r,y];
+  let s=`<path d="M${Ap} L${O} L${Bp} A${rx} ${ry} 0 0 1 ${Ap} Z" fill="#fff" stroke="#334" stroke-width="1.8"/>`;
+  s+=`<path d="M${Ap} L${Pp} A${r} ${ryy} 0 0 0 ${Qp} L${Bp} A${rx} ${ry} 0 0 1 ${Ap} Z" fill="${PAL[2]}" stroke="#334" stroke-width="1.4"/>`;
+  s+=`<path d="M${O} L${Pp} A${r} ${ryy} 0 0 0 ${Qp} Z" fill="#8fd0ff" stroke="#334" stroke-width="1.4"/>`;
+  s+=`<ellipse cx="${cx}" cy="${y}" rx="${r}" ry="${ryy}" fill="#c9eaff" stroke="#334" stroke-width="1.4"/><ellipse cx="${cx}" cy="${top}" rx="${rx}" ry="${ry}" fill="none" stroke="#334" stroke-width="1.6"/>`;
+  s+=ln(O,[cx,top],'#789',1.2,'6 3');
+  s+=lab([cx,(y+bot)/2+8],L.a)+lab([cx,(top+y)/2+4],L.i);
+  s+=vname(Ap,'A',-12,-4)+vname(Bp,'B',12,-4)+vname(O,'O',0,18)+vname(Pp,'P',-12,6)+vname(Qp,'Q',12,6);
+  return svg(340,214,s);
+}
+/* 円すいを底面に平行な面で切る（頂点O が上）。fs=頂点からの割合の配列。L=各部分ラベル */
+function figCone3(fs,L=[]){
+  const cx=170,rx0=100,ry0=16,top=22,H=158,nm=['P','Q','R','S'];
+  const lev=[0,...fs,1];
+  const yy=f=>top+H*f,rr=f=>rx0*f,rv=f=>ry0*f;
+  let s='';
+  for(let i=lev.length-2;i>=0;i--){
+    const f0=lev[i],f1=lev[i+1],y0=yy(f0),y1=yy(f1);
+    const UL=[cx-rr(f0),y0],UR=[cx+rr(f0),y0],LL=[cx-rr(f1),y1],LR=[cx+rr(f1),y1];
+    const top0=f0==0?`L${[cx,top]}`:`L${UR} A${rr(f0)} ${rv(f0)} 0 0 1 ${UL}`;
+    s+=`<path d="M${UL} L${LL} A${rr(f1)} ${rv(f1)} 0 0 0 ${LR} ${f0==0?'L'+[cx,top]:`L${UR} A${rr(f0)} ${rv(f0)} 0 0 1 ${UL}`} Z" fill="${PAL[[0,1,2,3][i]]}" stroke="#334" stroke-width="1.6"/>`;
+    s+=lab([cx,(y0+y1)/2+(f0==0?10:8)],L[i]);
+  }
+  for(const f of fs)s+=`<path d="M${cx-rr(f)} ${yy(f)} A${rr(f)} ${rv(f)} 0 0 1 ${cx+rr(f)} ${yy(f)}" fill="none" stroke="#334" stroke-width="1.2" stroke-dasharray="4 3"/>`;
+  s+=vname([cx,top],'O',0,-8)+vname([cx-rx0,yy(1)],'A',-12,8)+vname([cx+rx0,yy(1)],'B',12,8);
+  return svg(340,214,s);
+}
+/* 立方体（等角投影）の積み木。k×k×k */
+function isoCubes(k){
+  const u=k>3?24:30,dx=u*.866,dy=u*.5,cx=170,cy=130+((k-1)*u*.1);
+  const cubes=[];for(let i=0;i<k;i++)for(let j=0;j<k;j++)for(let l=0;l<k;l++)cubes.push([i,j,l]);
+  cubes.sort((p,q)=>(p[0]+p[1]+p[2])-(q[0]+q[1]+q[2]));
+  const X=(i,j)=>cx+(i-j)*dx,Y=(i,j,l)=>cy+(i+j)*dy-l*u-k*u*.5;
+  let s='';
+  for(const [i,j,l] of cubes){
+    const x=X(i,j),y=Y(i,j,l),hi=(i==0&&j==0&&l==k-1);
+    const top=[[x,y-u],[x+dx,y-u+dy],[x,y-u+2*dy],[x-dx,y-u+dy]];
+    const left=[[x-dx,y-u+dy],[x,y-u+2*dy],[x,y+2*dy],[x-dx,y+dy]];
+    const right=[[x+dx,y-u+dy],[x,y-u+2*dy],[x,y+2*dy],[x+dx,y+dy]];
+    s+=poly(top,hi?'#ffb347':'#ffe9b0',1)+poly(left,hi?'#f08a24':'#a9dcff',1)+poly(right,hi?'#d97a1c':'#7fbfee',1);
+  }
+  return svg(340,250,s);
+}
+/* 正方形のマス目 k×k */
+function gridSq(k){
+  const u=Math.min(40,200/k),x0=(340-u*k)/2,y0=14;let s='';
+  for(let i=0;i<k;i++)for(let j=0;j<k;j++)s+=`<rect x="${x0+i*u}" y="${y0+j*u}" width="${u}" height="${u}" fill="${i==0&&j==0?'#ffb347':'#ffe9b0'}" stroke="#556" stroke-width="1.4"/>`;
+  s+=tx([x0+u/2,y0+u/2],'1',{w:700,s:Math.min(18,u*.5)});
+  s+=tx([170,y0+u*k+24],`1辺が ${k} 倍 → 面積は ${k}×${k}＝${k*k} 倍`,{w:700,c:'#1f3a68'});
+  return svg(340,y0+u*k+40,s);
+}
+/* ===== エンジン ===== */
+const $=(s,e=document)=>e.querySelector(s);
+const H=(html)=>{const d=document.createElement('div');d.innerHTML=html.trim();return d.firstElementChild};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const barHTML=parts=>'<div class="bar">'+parts.map(p=>`<div class="bp" style="--c:${PAL[(p.c||0)%6]};flex-grow:${p.n}"><div class="cells">${'<i></i>'.repeat(Math.min(p.n,60))}</div><div class="bt">${p.t}：<b>${p.n}</b> 個分</div></div>`).join('')+'</div>';
+
+let TOTAL=0,SOLVED=0;
+function bumpProg(){const p=$('#prog');if(p)p.style.width=(TOTAL?SOLVED/TOTAL*100:0)+'%'}
+
+/* --- 花吹雪 --- */
+function petals(){
+  const cv=$('#cf'),cx=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;
+  const P=[];for(let i=0;i<150;i++)P.push({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.6,r:5+Math.random()*7,vy:1.6+Math.random()*2.6,vx:-1+Math.random()*2,a:Math.random()*6.28,va:(Math.random()-.5)*.2,c:['#ffb7c9','#ff8fb1','#ffd6e2','#fff0f5'][i%4]});
+  let t0=performance.now();
+  (function f(t){cx.clearRect(0,0,cv.width,cv.height);const dt=t-t0;
+    P.forEach(p=>{p.x+=p.vx+Math.sin(p.a)*1.2;p.y+=p.vy;p.a+=p.va;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.beginPath();cx.ellipse(0,0,p.r,p.r*.55,0,0,6.28);cx.fill();cx.beginPath();cx.ellipse(p.r*.5,0,p.r*.5,p.r*.3,0,0,6.28);cx.fill();cx.restore()});
+    if(dt<4200)requestAnimationFrame(f);else cx.clearRect(0,0,cv.width,cv.height)})(t0);
+}
+
+/* --- ステップ表示（例題・ヒント共通） --- */
+function mountSteps(root,ex,opt={}){
+  const fb=$('.figbox',root),sb=$('.stepsbox',root),bb=$('.barbox',root),nx=$('.nx',root),rs=$('.rs',root);
+  let i=opt.start||0;
+  const render=()=>{
+    let L=Object.assign({},ex.L0||{}),bar=null;
+    ex.steps.slice(0,i).forEach(s=>{if(s.lab)Object.assign(L,s.lab);if(s.bar)bar=s.bar});
+    fb.innerHTML=ex.fig?ex.fig(L):'';
+    sb.innerHTML=ex.steps.slice(0,i).map((s,k)=>`<div class="st${k==i-1?' new':''}${s.ans?' ans':''}"><span class="no">${k+1}</span>${s.t}</div>`).join('');
+    bb.innerHTML=bar?barHTML(bar):'';
+    nx.disabled=i>=ex.steps.length;
+    nx.textContent=i>=ex.steps.length?'おわり':(i==0?'はじめる ▶':'つぎのステップ ▶');
+  };
+  nx.onclick=()=>{if(i<ex.steps.length){i++;render()}};
+  rs.onclick=()=>{i=0;render()};
+  render();
+  return {all:()=>{i=ex.steps.length;render()},get i(){return i}};
+}
+const STEPHTML=(label)=>`<div class="two"><div class="figbox"></div><div class="side"><div class="stepsbox"></div><div class="barbox"></div><div class="ctl"><button class="nx">はじめる ▶</button><button class="rs sub2">はじめから</button></div></div></div>`;
+
+function mountExample(host,ex,no){
+  const c=H(`<div class="card"><div class="q"><span class="exh">【例題${no}】</span>${ex.q}</div>${STEPHTML()}</div>`);
+  host.appendChild(c);mountSteps(c,ex);
+}
+
+/* --- 問題カード（選択式） --- */
+function mountProblem(host,p,label,cls,grp){
+  const idx=shuffle(p.opts.map((_,i)=>i));
+  const c=H(`<div class="pcard"><div class="q"><span class="lb ${cls}">${label}</span>${p.q}</div>
+  <div class="two"><div class="figbox"></div><div class="side">
+  <div class="opts">${idx.map(i=>`<button data-i="${i}">${p.opts[i]}</button>`).join('')}</div>
+  <div class="fb"></div>
+  <div class="ctl"><button class="hint sub2">ヒント・解き方を見る</button></div>
+  <div class="hbox" style="display:none">${STEPHTML()}</div></div></div></div>`);
+  host.appendChild(c);
+  const hb=$('.hbox',c);
+  $('.figbox',c).innerHTML=p.fig?p.fig(Object.assign({},p.L0||{})):'';
+  /* ヒント領域は figbox が二重になるので、ヒント側の図は非表示にして上の図を更新する */
+  const inner=hb.querySelector('.two');inner.style.display='block';hb.querySelector('.figbox').style.display='none';
+  const topfig=$('.figbox',c);
+  const exLike={fig:L=>{const h=p.fig?p.fig(L):'';topfig.innerHTML=h;return''},L0:p.L0,steps:p.steps};
+  const stp=mountSteps(hb,exLike);
+  let solved=false,tries=0;
+  const fbx=$('.fb',c);
+  $('.hint',c).onclick=()=>{hb.style.display='block';$('.hint',c).style.display='none'};
+  c.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{
+    if(solved||b.disabled)return;
+    if(+b.dataset.i===p.a){solved=true;b.classList.add('ok');c.classList.add('done');fbx.className='fb ok';fbx.textContent=tries==0?'○ 正解！　すばらしい！':'○ 正解！　解き方も確認しましょう。';
+      hb.style.display='block';$('.hint',c).style.display='none';stp.all();
+      c.querySelectorAll('.opts button').forEach(x=>x.disabled=true);
+      SOLVED++;bumpProg();grp.solve(tries==0);
+    }else{tries++;b.classList.add('ng');b.disabled=true;fbx.className='fb ng';fbx.textContent='× おしい！　「ヒント・解き方」を見てもう一度。';}
+  });
+}
+
+/* --- 問題グループ（全問正解で花吹雪） --- */
+function mountGroup(host,title,cls,probs,opt={}){
+  if(title)host.appendChild(H(`<h3 class="${cls}">${title}</h3>`));
+  const box=H('<div></div>');host.appendChild(box);
+  const msg=H('<div class="gmsg"></div>');
+  let n=0,first=0;TOTAL+=probs.length;
+  const grp={solve(ft){n++;if(ft)first++;
+    if(n==probs.length){msg.className='gmsg show';msg.innerHTML=first==probs.length?'🌸 全問正解！　一回でできました。すばらしい！ 🌸':'🌸 全問正解です！　まちがえた問題は、解き方をもう一度読んでおきましょう。 🌸';petals();if(opt.onAll)opt.onAll()}}};
+  probs.forEach((p,i)=>mountProblem(box,p,(opt.lbl||'問')+(i+1),cls=='ck'?'c':(cls=='jj'?'j':''),grp));
+  host.appendChild(msg);
+}
+
+/* --- 総合確認（得点つき） --- */
+function mountTest(host,probs){
+  host.appendChild(H(`<h3 class="jj">総合確認テスト（${probs.length}問）</h3>`));
+  const box=H('<div></div>');host.appendChild(box);
+  const res=H('<div class="gmsg"></div>');
+  let n=0,first=0;TOTAL+=probs.length;
+  const grp={solve(ft){n++;if(ft)first++;
+    if(n==probs.length){const ok=first>=Math.ceil(probs.length*.8);
+      res.className='gmsg show';res.innerHTML=`<span class="sc">一回で正解：${first} / ${probs.length} 問</span><br>`+(ok?'🌸 合格です！　相似と計量、よくできました！ 🌸':'もう一歩です。解き方をもう一度読んで、ページを更新してやり直してみましょう。');if(ok||first==probs.length)petals()}}};
+  probs.forEach((p,i)=>mountProblem(box,p,'テスト'+(i+1),'j',grp));
+  host.appendChild(res);
+}
+/* ===== 問題ビルダー ===== */
+const opts4=(res,cands,fmt)=>{const o=[fmt(res)],isI=Number.isInteger(res);
+  for(const c of cands){const t=fmt(c);if(c>0&&Math.abs(c-res)>1e-9&&!o.includes(t)&&(!isI||Number.isInteger(c)))o.push(t);if(o.length==4)break}
+  const extra=isI?[res*2,res+1,Math.max(1,res-1),res+2,res*3,res+5]:[res*2,res/2,res+1,res*3,res+2];
+  for(const c of extra){if(o.length>=4)break;const t=fmt(c);if(c>0&&!o.includes(t))o.push(t)}return o};
+const sq=n=>n*n;
+
+/* ---- あやめ型 ---- */
+function bowP({a,b,S,given='ab',unit='㎡'}){
+  const A=sq(a),B=sq(b),gu=given=='ab'?A:B,ru=given=='ab'?B:A,u=S/gu,res=ru*u;
+  const gN=given=='ab'?'△OAB':'△OCD',aN=given=='ab'?'△OCD':'△OAB';
+  const L0=given=='ab'?{o1:S+unit}:{o2:S+unit};
+  const f=x=>U(x)+unit;
+  const opts=opts4(res,given=='ab'?[S*b/a,S*A/B,res+u,res-u]:[S*a/b,S*B/A,res+u,res-u],f);
+  return{q:`右の図で AB∥DC、AB：DC＝${a}：${b} です。${gN}＝${S}${unit} のとき、${aN} の面積はいくらですか。`,
+    fig:L=>figBow(a,b,[L.o1,L.o2],{ab:`AB＝${a}`,cd:`DC＝${b}`}),L0,opts,a:0,
+    steps:[
+      {t:`AB∥DC なので 錯角が等しく、<b>△OAB∽△OCD</b> です。`},
+      {t:`相似比は AB：DC＝<b>${a}：${b}</b> です。`},
+      {t:`面積比は <b>相似比の2乗</b> なので ${a}²：${b}²＝<b>${A}：${B}</b> です。`,lab:{o1:String(A),o2:String(B)}},
+      {t:a==1?`いちばん小さい △OAB を <b>1</b> とすると、△OCD は <b>${B}</b> です。`:`いちばん小さい △OAB を ${A} 個分とすると、△OCD は ${B} 個分です。`,bar:[{n:A,t:'△OAB',c:0},{n:B,t:'△OCD',c:1}]},
+      {t:`${gN}＝${S}${unit} が ${gu} 個分なので、<b>1個分は ${S}÷${gu}＝${U(u)}${unit}</b> です。`},
+      {t:`${aN} は ${ru} 個分なので ${ru}×${U(u)}＝<b>${U(res)}${unit}</b>`,ans:1,lab:given=='ab'?{o1:U(A*u)+unit,o2:U(res)+unit}:{o1:U(res)+unit,o2:U(B*u)+unit}}
+    ]};
+}
+/* ---- DE∥BC の台形 ---- */
+function trapP({m,n,S,given='small',unit='㎡'}){
+  const M=m+n,sm=sq(m),wh=sq(M),tr=wh-sm,u=given=='small'?S/sm:S/tr,res=given=='small'?tr*u:sm*u;
+  const L0=given=='small'?{s:S+unit}:{t:S+unit};const f=x=>U(x)+unit;
+  const opts=opts4(res,given=='small'?[S*wh/sm,S*(M-m)/m,S*M/m,res+u]:[S*m/M,S*sm/wh,res+u,res-u],f);
+  return{q:`右の図で DE∥BC、AD：DB＝${m}：${n} です。${given=='small'?`△ADE＝${S}${unit} のとき、台形 DBCE の面積`:`台形 DBCE＝${S}${unit} のとき、△ADE の面積`}はいくらですか。`,
+    fig:L=>figTri([m/M],[L.s,L.t]),L0,opts,a:0,
+    steps:[
+      {t:`DE∥BC なので 同位角が等しく、<b>△ADE∽△ABC</b> です。`},
+      {t:`AD：DB＝${m}：${n} なので AB は ${m}＋${n}＝${M}。相似比は AD：AB＝<b>${m}：${M}</b>。`},
+      {t:`面積比は ${m}²：${M}²＝<b>${sm}：${wh}</b> です。`,lab:{s:String(sm),t:String(tr)}},
+      {t:`${m==1?'△ADE を <b>1</b> とすると':`△ADE を ${sm} 個分とすると`}、△ABC は ${wh} 個分。台形 DBCE は <b>${wh}−${sm}＝${tr}</b> 個分です。`,bar:[{n:sm,t:'△ADE',c:0},{n:tr,t:'台形DBCE',c:1}]},
+      {t:given=='small'?`△ADE＝${S}${unit} が ${sm} 個分なので、<b>1個分は ${U(u)}${unit}</b>。`:`台形＝${S}${unit} が ${tr} 個分なので、<b>1個分は ${U(u)}${unit}</b>。`},
+      {t:given=='small'?`台形 DBCE は ${tr} 個分 → ${tr}×${U(u)}＝<b>${U(res)}${unit}</b>`:`△ADE は ${sm} 個分 → ${sm}×${U(u)}＝<b>${U(res)}${unit}</b>`,ans:1,lab:{s:U(sm*u)+unit,t:U(tr*u)+unit}}
+    ]};
+}
+/* ---- 相似な立体（表面積 area／体積 vol） ---- */
+function solidP({kind,shape,a,b,S,given='small',pi=false,unit}){
+  const ex=kind=='area'?2:3,nm=kind=='area'?'全表面積':'体積',un=unit||(kind=='area'?'㎠':'㎤');
+  const SN={cyl:'円柱',cone:'円すい',cube:'立方体',sphere:'球',pyr:'三角すい'}[shape];
+  const A=a**ex,B=b**ex,gu=given=='small'?A:B,ru=given=='small'?B:A,u=S/gu,res=ru*u,pp=pi?'π':'';
+  const gN=given=='small'?'P':'P′',aN=given=='small'?'P′':'P';
+  const f=x=>U(x)+pp+un;
+  const wrong=given=='small'?[S*b/a,S*sq(b)/sq(a),S*b**3/a**3,S*a**ex/b**ex]:[S*a/b,S*sq(a)/sq(b),S*a**3/b**3,S*b**ex/a**ex];
+  const opts=opts4(res,wrong,f);
+  const L0=given=='small'?{p:`${nm} ${U(S)}${pp}${un}`,r:`相似比 ${a}：${b}`}:{q:`${nm} ${U(S)}${pp}${un}`,r:`相似比 ${a}：${b}`};
+  return{q:`${SN}Pと${SN}P′は相似で、相似比は P：P′＝${a}：${b} です。${gN}の${nm}が ${S}${pp}${un} のとき、${aN}の${nm}はいくらですか。`,
+    fig:L=>figSolids(shape,a,b,L),L0,opts,a:0,
+    steps:[
+      {t:`相似比は P：P′＝<b>${a}：${b}</b> です。`},
+      {t:`${nm}の比は <b>相似比の${ex}乗</b> なので ${a}${ex==2?'²':'³'}：${b}${ex==2?'²':'³'}＝<b>${A}：${B}</b>。`,lab:{p:`${A}`,q:`${B}`,r:`${nm}の比 ${A}：${B}`}},
+      {t:`${a==1&&given=='small'?'小さい P を <b>1</b> とすると、P′ は <b>'+B+'</b> です。':`P を ${A} 個分、P′ を ${B} 個分と考えます。`}`,bar:[{n:A,t:'P',c:0},{n:B,t:'P′',c:1}]},
+      {t:`${gN}の${nm}＝${S}${pp}${un} が ${gu} 個分なので、<b>1個分は ${U(u)}${pp}${un}</b>。`},
+      {t:`${aN}は ${ru} 個分なので ${ru}×${U(u)}＝<b>${U(res)}${pp}${un}</b>`,ans:1,lab:given=='small'?{p:`${U(S)}${pp}${un}`,q:`${U(res)}${pp}${un}`,r:`相似比 ${a}：${b}`}:{p:`${U(res)}${pp}${un}`,q:`${U(S)}${pp}${un}`,r:`相似比 ${a}：${b}`}}
+    ]};
+}
+/* ---- 円すいの器の水 ---- */
+function waterP({n,d,V,given='water',unit='㎤',desc}){
+  const A=n**3,B=d**3,u=given=='water'?V/A:V/B,res=given=='water'?(B-A)*u:A*u;
+  const f=x=>U(x)+unit;
+  const opts=opts4(res,given=='water'?[V*(d-n)/n,V*(sq(d)-sq(n))/sq(n),V*(B)/A,V*(B-A)/B]:[V*sq(n)/sq(d),V*n/d,V*(B-A)/B,V*A/B+u],f);
+  return{q:`円すいの形の器（頂点O が下）があります。${desc} ${given=='water'?`水の体積は ${V}${unit}です。あと何${unit}の水を入れると、いっぱいになりますか。`:`器いっぱいの体積は ${V}${unit}です。このとき入っている水の体積はいくらですか。`}`,
+    fig:L=>figWater(n/d,L),L0:{},opts,a:0,
+    steps:[
+      {t:`水が入っている部分（ア）と器全体は <b>相似な円すい</b>。高さ（頂点からの長さ）の比＝相似比は <b>${n}：${d}</b>。`,lab:{a:'ア'}},
+      {t:`体積比は 相似比の3乗 なので ${n}³：${d}³＝<b>${A}：${B}</b>。`},
+      {t:`${A==1?'ア を <b>1</b> とすると':`ア を ${A} 個分とすると`}、器全体は ${B} 個分。空いている部分（イ）は <b>${B}−${A}＝${B-A}</b> 個分です。`,lab:{a:String(A),i:String(B-A)},bar:[{n:A,t:'ア（水）',c:2},{n:B-A,t:'イ（空き）',c:0}]},
+      {t:given=='water'?`水（ア）＝${V}${unit} が ${A} 個分 → <b>1個分は ${U(u)}${unit}</b>。`:`器全体＝${V}${unit} が ${B} 個分 → <b>1個分は ${U(u)}${unit}</b>。`},
+      {t:given=='water'?`イは ${B-A} 個分なので ${B-A}×${U(u)}＝<b>${U(res)}${unit}</b>`:`ア（水）は ${A} 個分なので ${A}×${U(u)}＝<b>${U(res)}${unit}</b>`,ans:1}
+    ]};
+}
+/* ---- DC と EB の交点がつくる面積（中点連結など） ---- */
+function crossCore(k,X){
+  const un=k==1?{ADE:3,DFE:1,DFB:2,EFC:2,FBC:4}:{ADE:2,DFE:1,DFB:3,EFC:3,FBC:9},K=k+1;
+  const tot=un.ADE+un.DFE+un.DFB+un.EFC+un.FBC;
+  const st=[];
+  st.push(k==1?{t:`D, E は辺の中点なので、<b>中点連結定理</b>より DE∥BC、DE：BC＝1：2 です。`}:{t:`DE∥BC より △ADE∽△ABC。AD：AB＝1：3 なので DE：BC＝<b>1：3</b> です。`});
+  st.push({t:`△D${X}E∽△C${X}B（DE∥BC）で、相似比は 1：${K}。よって D${X}：${X}C＝1：${K}、E${X}：${X}B＝1：${K} です。`});
+  st.push({t:`いちばん小さい △D${X}E を <b>1</b> とします。△E${X}C は、高さが同じで底辺の比が D${X}：${X}C＝1：${K} なので <b>${K}</b>。同じように △D${X}B も <b>${K}</b>。`,lab:{DFE:'1',EFC:String(K),DFB:String(K)}});
+  st.push({t:`△${X}BC は、△E${X}C と高さが同じで、底辺の比が E${X}：${X}B＝1：${K} なので <b>${K*K}</b>。`,lab:{FBC:String(K*K)}});
+  st.push(k==1?{t:`AE＝EC なので △ADE＝△DEC。△DEC＝1＋2＝3 だから、△ADE も <b>3</b>。`,lab:{ADE:'3'}}:{t:`AE：EC＝1：2 なので △ADE：△DEC＝1：2。△DEC＝1＋${K}＝${1+K} だから、△ADE は <b>${un.ADE}</b>。`,lab:{ADE:String(un.ADE)}});
+  st.push({t:`全部を足すと △ABC は ${un.ADE}＋${un.DFE}＋${un.DFB}＋${un.EFC}＋${un.FBC}＝<b>${tot}</b> 個分です。`,bar:[{n:un.ADE,t:'△ADE',c:0},{n:un.DFE,t:`△D${X}E`,c:1},{n:un.DFB,t:`△D${X}B`,c:2},{n:un.EFC,t:`△E${X}C`,c:3},{n:un.FBC,t:`△${X}BC`,c:4}]});
+  return{un,tot,steps:st,t:k==1?1/2:1/3};
+}
+function crossP({k,X='F',given,ask,unit='㎠',asks}){
+  const co=crossCore(k,X),un=co.un,[gk,gv]=given;
+  const val=key=>key=='ABC'?co.tot:key=='DBCE'?co.tot-un.ADE:un[key];
+  const nm={ADE:'△ADE',DFE:`△D${X}E`,DFB:`△D${X}B`,EFC:`△E${X}C`,FBC:`△${X}BC`,ABC:'△ABC',DBCE:'台形 DBCE'};
+  const u=gv/val(gk);const keys=asks||[ask];
+  const res=val(keys[0])*u;
+  const cands=['ADE','DFE','DFB','EFC','FBC','ABC','DBCE'].filter(x=>x!=keys[0]).map(x=>val(x)*u);
+  const opts=opts4(res,cands,x=>U(x)+unit);
+  const real={ADE:U(un.ADE*u),DFE:U(un.DFE*u),DFB:U(un.DFB*u),EFC:U(un.EFC*u),FBC:U(un.FBC*u)};
+  const qtxt=k==1?`△ABC で、辺 AB, AC の中点を D, E とし、DC と EB の交点を ${X} とします。`:`△ABC で DE∥BC、AD：DB＝1：2、AE：EC＝1：2 です。DC と EB の交点を ${X} とします。`;
+  return{q:`${qtxt}${nm[gk]}＝${gv}${unit} のとき、${nm[keys[0]]} の面積はいくらですか。`,
+    fig:L=>figCross(co.t,[L.ADE,L.DFE,L.DFB,L.EFC,L.FBC],X),L0:{[gk]:gv+unit},opts,a:0,
+    steps:[...co.steps,{t:`${nm[gk]}＝${gv}${unit} が ${val(gk)} 個分 → <b>1個分は ${U(u)}${unit}</b>。${nm[keys[0]]} は ${val(keys[0])} 個分なので ${val(keys[0])}×${U(u)}＝<b>${U(res)}${unit}</b>`,ans:1,lab:Object.fromEntries(Object.entries(real).map(([a,b])=>[a,b+unit]))}],
+    _co:co,_u:u};
+}
+/* ---- BD：DC と AE：ED ---- */
+function bdP({m,n,p,q,given,ask,unit='㎠'}){
+  const un={AEC:p,EDC:q,ADC:p+q,ABD:(p+q)*m/n};
+  const [gk,gv]=given,u=gv/un[gk],res=un[ask]*u;
+  const nm={AEC:'△AEC',EDC:'△EDC',ABD:'△ABD',ADC:'△ADC'};
+  const cands=['AEC','EDC','ABD','ADC'].filter(x=>x!=ask).map(x=>un[x]*u).concat([res*2,res/2]);
+  return{q:`右の図で、BD：DC＝${m}：${n}、AE：ED＝${p}：${q} です。${nm[gk]}＝${gv}${unit} のとき、${nm[ask]} の面積はいくらですか。`,
+    fig:L=>figBD(m,n,p,q,[L.AEC,L.EDC,L.ABD]),L0:{[gk]:gv+unit},opts:opts4(res,cands,x=>U(x)+unit),a:0,
+    steps:[
+      {t:`△AEC と △EDC は、頂点 C が共通で底辺 AE, ED が一直線上にあるので <b>高さが等しく</b>、面積の比は 底辺の比 AE：ED＝${p}：${q} と同じです。`,lab:{AEC:String(p),EDC:String(q)}},
+      {t:`△ADC は △AEC と △EDC を合わせた形なので <b>${p}＋${q}＝${p+q}</b> 個分です。`},
+      {t:`△ABD と △ADC は、頂点 A が共通で底辺 BD, DC が一直線上なので、面積の比は BD：DC＝${m}：${n}。△ADC が ${p+q} 個分なので、△ABD は ${p+q}×${m}÷${n}＝<b>${un.ABD}</b> 個分です。`,lab:{ABD:String(un.ABD)},bar:[{n:p,t:'△AEC',c:0},{n:q,t:'△EDC',c:2},{n:un.ABD,t:'△ABD',c:1}]},
+      {t:`${nm[gk]}＝${gv}${unit} が ${un[gk]} 個分 → <b>1個分は ${U(u)}${unit}</b>。${nm[ask]} は ${un[ask]} 個分なので ${un[ask]}×${U(u)}＝<b>${U(res)}${unit}</b>`,ans:1,lab:{AEC:U(p*u)+unit,EDC:U(q*u)+unit,ABD:U(un.ABD*u)+unit}}
+    ]};
+}
+/* ---- 長方形：DE：EC＝1：k ---- */
+function rectP({k,given,ask,unit='㎠'}){
+  const m=1+k,un={DFE:1,DAF:m,ABF:m*m,FBCE:m+m*m-1,ABD:m+m*m,RECT:2*(m+m*m)};
+  const [gk,gv]=given,u=gv/un[gk],res=un[ask]*u;
+  const nm={DFE:'△DFE',DAF:'△DAF',ABF:'△ABF',FBCE:'四角形 FBCE',ABD:'△ABD',RECT:'長方形 ABCD'};
+  const cands=['DFE','DAF','ABF','FBCE','ABD','RECT'].filter(x=>x!=ask).map(x=>un[x]*u);
+  return{q:`長方形 ABCD で、DC 上の点 E は DE：EC＝1：${k} です。AE と BD の交点を F とします。${nm[gk]}＝${gv}${unit} のとき、${nm[ask]} の面積はいくらですか。`,
+    fig:L=>figRect(k,[L.DFE,L.DAF,L.ABF,L.FBCE]),L0:{[gk]:gv+unit},opts:opts4(res,cands,x=>U(x)+unit),a:0,
+    steps:[
+      {t:`長方形では向かい合う辺（<b>対辺</b>）が平行で同じ長さです。DE：EC＝1：${k} なので、DE＝1 とすると DC＝AB＝<b>${m}</b>。DE∥AB だから <b>△DFE∽△BFA</b> です。`},
+      {t:`相似比は DE：BA＝1：${m}。よって DF：FB＝1：${m}、EF：FA＝1：${m} です。`},
+      {t:`いちばん小さい △DFE を <b>1</b> とします。△DAF は、高さが同じで底辺の比が EF：FA＝1：${m} なので <b>${m}</b>。`,lab:{DFE:'1',DAF:String(m)}},
+      {t:`△ABF は、△DAF と高さが同じで底辺の比が DF：FB＝1：${m} なので ${m}×${m}＝<b>${m*m}</b>。`,lab:{ABF:String(m*m)}},
+      {t:`△ABD＝${m}＋${m*m}＝${m+m*m}。長方形は対角線で2等分されるので △DBC も ${m+m*m}。四角形 FBCE＝△DBC−△DFE＝${m+m*m}−1＝<b>${m+m*m-1}</b>。`,lab:{FBCE:String(m+m*m-1)},bar:[{n:1,t:'△DFE',c:0},{n:m,t:'△DAF',c:1},{n:m*m,t:'△ABF',c:2},{n:m+m*m-1,t:'四角形FBCE',c:3}]},
+      {t:`${nm[gk]}＝${gv}${unit} が ${un[gk]} 個分 → <b>1個分は ${U(u)}${unit}</b>。${nm[ask]} は ${un[ask]} 個分なので ${un[ask]}×${U(u)}＝<b>${U(res)}${unit}</b>`,ans:1,lab:{DFE:U(u)+unit,DAF:U(m*u)+unit,ABF:U(m*m*u)+unit,FBCE:U((m+m*m-1)*u)+unit}}
+    ]};
+}
+/* ---- 平行四辺形 ---- */
+function paraP({u:U1,v:V1,X='E',Y='F',given,ask,unit='㎠',whole=true}){
+  const u=U1,v=V1,un={ABX:u*u,XCY:v*v,YAD:sq(u+v),AXCD:sq(u+v)-v*v};un.ABCD=un.ABX+un.AXCD;
+  const [gk,gv]=given,w=gv/un[gk],res=un[ask]*w;
+  const nm={ABX:`△AB${X}`,XCY:`△${X}C${Y}`,AXCD:`四角形 A${X}CD`,ABCD:'平行四辺形 ABCD',YAD:`△${Y}AD`};
+  const cands=['ABX','XCY','AXCD','ABCD','YAD'].filter(x=>x!=ask).map(x=>un[x]*w);
+  const fmt=x=>U(x)+unit;
+  return{q:`平行四辺形 ABCD の辺 BC 上に点 ${X} があり、B${X}：${X}C＝${u}：${v} です。A${X} を延ばした線と DC を延ばした線の交点を ${Y} とします。${nm[gk]}＝${gv}${unit} のとき、${nm[ask]} の面積はいくらですか。`,
+    fig:L=>figPara(u/(u+v),{X,Y},[L.ABX,L.AXCD,L.XCY]),L0:{[{ABX:'ABX',XCY:'XCY',AXCD:'AXCD'}[gk]||'']:gv+unit},opts:opts4(res,cands,fmt),a:0,
+    steps:[
+      {t:`AB∥DC（DC を延長した線）なので、<b>△AB${X}∽△${Y}C${X}</b>。相似比は B${X}：${X}C＝<b>${u}：${v}</b> です。`},
+      {t:`面積比は ${u}²：${v}²＝<b>${u*u}：${v*v}</b>。`,lab:{ABX:String(u*u),XCY:String(v*v)}},
+      {t:`AD∥BC なので <b>△${Y}C${X}∽△${Y}DA</b>。AD＝BC＝${u+v} なので 相似比は C${X}：DA＝${v}：${u+v}、面積比は ${v*v}：${sq(u+v)}。`},
+      {t:`△${X}C${Y} が ${v*v} 個分なら △${Y}AD は ${sq(u+v)} 個分。四角形 A${X}CD は <b>${sq(u+v)}−${v*v}＝${un.AXCD}</b> 個分です。`,lab:{AXCD:String(un.AXCD)},bar:[{n:u*u,t:`△AB${X}`,c:0},{n:un.AXCD,t:`四角形A${X}CD`,c:1},{n:v*v,t:`△${X}C${Y}`,c:2}]},
+      {t:`平行四辺形 ABCD＝△AB${X}＋四角形 A${X}CD＝${u*u}＋${un.AXCD}＝<b>${un.ABCD}</b> 個分です。`},
+      {t:`${nm[gk]}＝${gv}${unit} が ${un[gk]} 個分 → <b>1個分は ${U(w)}${unit}</b>。${nm[ask]} は ${un[ask]} 個分なので ${un[ask]}×${U(w)}＝<b>${U(res)}${unit}</b>`,ans:1,lab:{ABX:U(un.ABX*w)+unit,AXCD:U(un.AXCD*w)+unit,XCY:U(un.XCY*w)+unit}}
+    ]};
+}
+/* ---- 回転体（円すい台） ---- */
+function rotP({rs,q,dc,axis='DC'}){
+  const hs=dc/(q-1),vs=rs*rs*hs/3,big=q**3,res=(big-1)*vs,rb=rs*q,hb=hs+dc;
+  const nm=axis=='DC'?{top:'D',bot:'C',rt:'A',rb:'B'}:{top:'A',bot:'B',rt:'D',rb:'C'};
+  const slant=axis=='DC'?'AB':'DC';
+  const sm=axis=='DC'?'AD':'AD',bg='BC';
+  const cands=[big*vs,(big-1)*vs/2,vs*q,(q*q-1)*vs,vs*(big-1)+vs];
+  const sd=axis=='DC'?`${nm.top}${nm.bot}`:`${nm.top}${nm.bot}`;
+  return{q:`台形 ABCD で、AD＝${rs}cm、BC＝${rb}cm、${sd}＝${dc}cm（${sd}は辺 AD, BC と垂直）です。この台形を ${sd} を軸に1回転させてできる立体の体積を求めなさい。`,
+    fig:L=>figRot(rs,rb,hs,hb,nm,L),L0:{rs:`${rs}`,rb:`${rb}`,dc:`${dc}`},opts:opts4(res,cands,x=>U(x)+'π㎤'),a:0,
+    steps:[
+      {t:`辺 <b>${slant}</b> を延ばして、軸との交点を O とします。すると <b>円すい</b> ができ、求める立体は「大きい円すい − 小さい円すい」です。`,lab:{showO:1}},
+      {t:`△O${nm.rt}${nm.top}∽△O${nm.rb}${nm.bot} で、${nm.rt}${nm.top}：${nm.rb}${nm.bot}＝${rs}：${rb}＝1：${q}。だから O${nm.top}：O${nm.bot}＝1：${q} で、O${nm.top}：${nm.top}${nm.bot}＝1：${q-1}。よって O${nm.top}＝${dc}÷${q-1}＝<b>${U(hs)}cm</b>。`,lab:{od:`O${nm.top}＝${U(hs)}`}},
+      {t:`小さい円すいの体積は ${'1/3'}×π×${rs}²×${U(hs)}＝<b>${U(vs)}π㎤</b>。`},
+      {t:`2つの円すいは相似（相似比 1：${q}）なので、体積比は ${q}³ で <b>1：${big}</b>。小さい円すいを 1 とすると、大きい円すいは ${big}、求める立体は <b>${big}−1＝${big-1}</b> 個分です。`,bar:[{n:1,t:'小さい円すい',c:1},{n:big-1,t:'求める立体（円すい台）',c:0}]},
+      {t:`小さい円すい 1 個分が ${U(vs)}π㎤ なので ${big-1}×${U(vs)}π＝<b>${U(res)}π㎤</b>`,ans:1}
+    ]};
+}
+/* ---- 立方体の切断 ---- */
+function cutBase(s){
+  const v=s**3/24;
+  return[
+    {t:`EP と GQ（と FB）を延ばして交わる点を O とします。<b>三角すい O-EFG</b> から <b>三角すい O-PBQ</b> を取り除いた形が、三角すい台 PBQ-EFG です。`,lab:{showO:1}},
+    {t:`P は AB の中点なので PB：EF＝1：2。よって、中点連結定理から OB＝BF＝<b>${s}cm</b>。`,lab:{s:`BF＝${s}`}},
+    {t:`小さい三角すい O-PBQ：底面 △PBQ＝${s/2}×${s/2}÷2＝${U(s*s/8)}㎠、高さ OB＝${s}cm。体積＝1/3×${U(s*s/8)}×${s}＝<b>${U(v)}㎤</b>。`},
+    {t:`2つの三角すいは相似（相似比 1：2）なので、体積比は 1³：2³＝<b>1：8</b>。O-PBQ を 1 とすると、O-EFG は 8、三角すい台は <b>8−1＝7</b> 個分です。`,bar:[{n:1,t:'O-PBQ',c:1},{n:7,t:'三角すい台 PBQ-EFG',c:0}]}
+  ];
+}
+function cutP({s,ask}){ /* ask: frustum | other | whole(O-EFG) */
+  const v=s**3/24,res=ask=='frustum'?7*v:ask=='other'?s**3-7*v:8*v;
+  const name={frustum:'三角すい台 PBQ-EFG の体積',other:'頂点 A を含む（大きい方の）立体の体積',whole:'三角すい O-EFG の体積'}[ask];
+  const st=cutBase(s);
+  const fin=ask=='frustum'?`三角すい台は ${U(v)}㎤ の 7 個分なので 7×${U(v)}＝<b>${U(res)}㎤</b>`:ask=='other'?`三角すい台は 7×${U(v)}＝${U(7*v)}㎤。立方体は ${s}³＝${s**3}㎤ なので、残りは ${s**3}−${U(7*v)}＝<b>${U(res)}㎤</b>`:`O-EFG は 8 個分なので 8×${U(v)}＝<b>${U(res)}㎤</b>`;
+  const cands=[7*v,8*v,v,s**3-7*v,s**3/2,s**3/3].filter(x=>Math.abs(x-res)>1e-9);
+  return{q:`一辺 ${s}cm の立方体 ABCD-EFGH があります。辺 AB, BC の中点を P, Q とし、4点 P, Q, E, G を通る平面で切ります。${name}を求めなさい。`,
+    fig:L=>figCut(L),L0:{s:`一辺 ${s}`},opts:opts4(res,cands,x=>U(x)+'㎤'),a:0,steps:[...st,{t:fin,ans:1}]};
+}
+/* ===== 説明ウィジェット ===== */
+function widgetArea(host){
+  const w=H(`<div class="wd"><b>① 正方形でためしてみよう</b>（スライダーを動かします）<br>
+  <label>相似比　1：<span class="kv big">2</span>　<input type="range" min="1" max="5" value="2"></label>
+  <div class="two"><div class="figbox"></div><div class="side"><div class="big tx1"></div><div class="tx2"></div></div></div>
+  <hr><b>② 三角形や円でも同じ？</b>
+  <span class="pill on" data-s="tri">三角形</span><span class="pill" data-s="cir">円</span>
+  <div class="st tx3" style="margin-top:8px"></div></div>`);
+  host.appendChild(w);
+  const r=$('input',w);let shape='tri';
+  const upd=()=>{const k=+r.value;$('.kv',w).textContent=k;
+    $('.figbox',w).innerHTML=gridSq(k);
+    $('.tx1',w).innerHTML=`相似比 1：${k} → 面積比 1：${k*k}`;
+    $('.tx2',w).innerHTML=`小さい正方形を「1」とすると、大きい正方形には「1」が <b>${k}×${k}＝${k*k}</b> こ入ります。`;
+    $('.tx3',w).innerHTML=shape=='tri'?`三角形の底辺を a、高さを h とします。相似比 1：${k} の三角形は、底辺が ${k}a、高さが ${k}h。<br>面積は ${k}a×${k}h÷2＝<b>${k*k}</b>×（a×h÷2）。だから面積比は 1：<b>${k*k}</b>。`:`円の半径を r とします。相似比 1：${k} の円は、半径が ${k}r。<br>面積は π×(${k}r)²＝<b>${k*k}</b>×πr²。だから面積比は 1：<b>${k*k}</b>。`;
+  };
+  r.oninput=upd;w.querySelectorAll('.pill').forEach(p=>p.onclick=()=>{shape=p.dataset.s;w.querySelectorAll('.pill').forEach(x=>x.classList.toggle('on',x===p));upd()});upd();
+}
+function widgetSurface(host){
+  const w=H(`<div class="wd"><b>立方体で確かめよう</b><br><label>相似比 1：<span class="kv big">2</span>　<input type="range" min="1" max="4" value="2"></label>
+  <div class="two"><div class="figbox"></div><div class="side"><div class="tx1 big"></div><div class="tx2"></div></div></div></div>`);
+  host.appendChild(w);const r=$('input',w);
+  const upd=()=>{const k=+r.value;$('.kv',w).textContent=k;$('.figbox',w).innerHTML=gridSq(k);
+    $('.tx1',w).innerHTML=`1つの面：1 → ${k*k}（${k*k}倍）`;
+    $('.tx2',w).innerHTML=`立方体には面が 6 つあるので<br>表面積は 小さい立方体 <b>6</b>、大きい立方体 <b>6×${k*k}＝${6*k*k}</b>。<br>表面積の比は 6：${6*k*k}＝<b>1：${k*k}</b>。`};
+  r.oninput=upd;upd();
+}
+function widgetVolume(host){
+  const w=H(`<div class="wd"><b>積み木で確かめよう</b>（オレンジが「1」こ分）<br><label>相似比 1：<span class="kv big">2</span>　<input type="range" min="1" max="4" value="2"></label>
+  <div class="two"><div class="figbox"></div><div class="side"><div class="tx1 big"></div><div class="tx2"></div></div></div></div>`);
+  host.appendChild(w);const r=$('input',w);
+  const upd=()=>{const k=+r.value;$('.kv',w).textContent=k;$('.figbox',w).innerHTML=isoCubes(k);
+    $('.tx1',w).innerHTML=`相似比 1：${k} → 体積比 1：${k**3}`;
+    $('.tx2',w).innerHTML=`たて・よこ・高さが どれも ${k} 倍なので、1この積み木が <b>${k}×${k}×${k}＝${k**3}</b> こ入ります。<br>面積は 2乗でしたが、<b>体積は3乗</b>です。`};
+  r.oninput=upd;upd();
+}
+function widgetHeight(host){
+  const w=H(`<div class="wd"><b>高さが同じ三角形の面積比</b>（点 D を動かしてみよう）<br><label>BD＝<span class="kv big">2</span>、DC＝<span class="kv2 big">4</span>　<input type="range" min="1" max="5" value="2"></label>
+  <div class="two"><div class="figbox"></div><div class="side"><div class="tx1 big"></div><div class="tx2"></div><div class="barbox"></div></div></div></div>`);
+  host.appendChild(w);const r=$('input',w);
+  const upd=()=>{const d=+r.value;$('.kv',w).textContent=d;$('.kv2',w).textContent=6-d;
+    const A=[190,24],B=[30,184],C=[310,184],D=lerp(B,C,d/6);
+    $('.figbox',w).innerHTML=svg(340,220,poly([A,B,D],PAL[0])+poly([A,D,C],PAL[1])+lab(cen([A,B,D]),String(d),'#b00020',20)+lab(cen([A,D,C]),String(6-d),'#b00020',20)+vname(A,'A',0,-8)+vname(B,'B',-12,14)+vname(C,'C',12,14)+vname(D,'D',0,18));
+    $('.tx1',w).innerHTML=`△ABD：△ADC ＝ BD：DC ＝ ${d}：${6-d}`;
+    $('.tx2',w).innerHTML=`2つの三角形は <b>頂点 A が同じ</b>で、底辺が一直線上。だから<b>高さが等しく</b>、面積の比は<b>底辺の比</b>と同じになります。`;
+    $('.barbox',w).innerHTML=barHTML([{n:d,t:'△ABD',c:0},{n:6-d,t:'△ADC',c:1}])};
+  r.oninput=upd;upd();
+}
+function widgetRect(host){
+  const w=H(`<div class="wd"><b>長方形と対角線</b>（DE：EC を選ぼう）<br>
+  <span class="pill on" data-k="1">DE：EC＝1：1</span><span class="pill" data-k="2">1：2</span><span class="pill" data-k="3">1：3</span>
+  <div class="two"><div class="figbox"></div><div class="side"><div class="tx1 big"></div><div class="tx2"></div><div class="barbox"></div></div></div></div>`);
+  host.appendChild(w);let k=1;
+  const upd=()=>{const m=k+1;
+    $('.figbox',w).innerHTML=figRect(k,['1',String(m),String(m*m),String(m+m*m-1)]);
+    $('.tx1',w).innerHTML=`DE＝1 とすると AB＝${m}`;
+    $('.tx2',w).innerHTML=`向かい合う辺（対辺）AB と DE は平行。だから △DFE∽△BFA で相似比は 1：${m}。<br>△DFE を 1 とすると、△DAF は ${m}、△ABF は ${m}×${m}＝${m*m}、四角形 FBCE は ${m+m*m}−1＝${m+m*m-1}。`;
+    $('.barbox',w).innerHTML=barHTML([{n:1,t:'△DFE',c:0},{n:m,t:'△DAF',c:1},{n:m*m,t:'△ABF',c:2},{n:m+m*m-1,t:'四角形FBCE',c:3}])};
+  w.querySelectorAll('.pill').forEach(p=>p.onclick=()=>{k=+p.dataset.k;w.querySelectorAll('.pill').forEach(x=>x.classList.toggle('on',x===p));upd()});upd();
+}
+function widgetFrustum(host){
+  const w=H(`<div class="wd"><b>円すい台は「大きい円すい − 小さい円すい」</b><br>
+  <span class="pill on" data-q="2">相似比 1：2</span><span class="pill" data-q="3">相似比 1：3</span>
+  <div class="two"><div class="figbox"></div><div class="side"><div class="tx1 big"></div><div class="tx2"></div><div class="barbox"></div></div></div></div>`);
+  host.appendChild(w);let q=2;
+  const upd=()=>{const B=q**3;
+    $('.figbox',w).innerHTML=figCone3([1/q],['1',String(B-1)]);
+    $('.tx1',w).innerHTML=`体積比 1：${B}`;
+    $('.tx2',w).innerHTML=`上の小さい円すいを「1」とすると、全体の大きい円すいは ${q}³＝${B}。<br>円すい台（下の部分）は <b>${B}−1＝${B-1}</b>。`;
+    $('.barbox',w).innerHTML=barHTML([{n:1,t:'小さい円すい',c:0},{n:B-1,t:'円すい台',c:1}])};
+  w.querySelectorAll('.pill').forEach(p=>p.onclick=()=>{q=+p.dataset.q;w.querySelectorAll('.pill').forEach(x=>x.classList.toggle('on',x===p));upd()});upd();
+}
+
+/* ===== 手書きの問題 ===== */
+function tripleP({S,unit='㎡'}){
+  const f=(a,b)=>`台形DFGE＝${U(a)}${unit}、台形FBCG＝${U(b)}${unit}`;
+  return{q:`右の図で DE∥FG∥BC、AD＝DF＝FB です。△ADE＝${S}${unit} のとき、台形 DFGE と台形 FBCG の面積を求めなさい。`,
+    fig:L=>figTri([1/3,2/3],[L.a,L.b,L.c]),L0:{a:S+unit},opts:[f(3*S,5*S),f(S,S),f(3*S,6*S),f(2*S,4*S)],a:0,
+    steps:[
+      {t:`△ADE∽△AFG∽△ABC です。AD＝DF＝FB なので AD：AF：AB＝<b>1：2：3</b>。`},
+      {t:`面積比は 1²：2²：3²＝<b>1：4：9</b>。△ADE を 1 とすると △AFG は 4、△ABC は 9。`,lab:{a:'1'}},
+      {t:`台形 DFGE＝4−1＝<b>3</b>、台形 FBCG＝9−4＝<b>5</b>。`,lab:{b:'3',c:'5'},bar:[{n:1,t:'△ADE',c:0},{n:3,t:'台形DFGE',c:1},{n:5,t:'台形FBCG',c:2}]},
+      {t:`△ADE＝${S}${unit} が 1 個分なので 1個分は ${S}${unit}。台形 DFGE＝3×${S}＝${3*S}${unit}、台形 FBCG＝5×${S}＝${5*S}${unit}。`,ans:1,lab:{a:S+unit,b:3*S+unit,c:5*S+unit}}
+    ]};
+}
+function cone3P(){
+  return{q:`円すいを、母線 OA を 3 等分した点を通り底面に平行な 2 つの面で切り、上から P, Q, R の 3 つの立体に分けます。P の体積が 100㎤ のとき、Q と R の体積をそれぞれ求めなさい。`,
+    fig:L=>figCone3([1/3,2/3],[L.p,L.q,L.r]),L0:{p:'100㎤'},
+    opts:['Q＝700㎤、R＝1900㎤','Q＝700㎤、R＝2600㎤','Q＝200㎤、R＝300㎤','Q＝300㎤、R＝1900㎤'],a:0,
+    steps:[
+      {t:`P、P＋Q、P＋Q＋R はどれも相似な円すいで、高さの比は <b>1：2：3</b>。`},
+      {t:`体積比は 1³：2³：3³＝<b>1：8：27</b>。P を 1 とすると P＋Q は 8、全体は 27 です。`,lab:{p:'1'}},
+      {t:`Q＝8−1＝<b>7</b>、R＝27−8＝<b>19</b>。`,lab:{q:'7',r:'19'},bar:[{n:1,t:'P',c:0},{n:7,t:'Q',c:1},{n:19,t:'R',c:2}]},
+      {t:`P＝100㎤ が 1 個分なので、Q＝7×100＝<b>700㎤</b>、R＝19×100＝<b>1900㎤</b>。`,ans:1,lab:{p:'100㎤',q:'700㎤',r:'1900㎤'}}
+    ]};
+}
+function simple(q,opts,steps){return{q,opts,a:0,steps:steps.map((t,i)=>({t,ans:i==steps.length-1}))}}
+
+/* ===== 章データ ===== */
+const CH=[
+{id:'c1',title:'① 相似な図形の面積比',
+ intro:h=>{
+  h.appendChild(H(`<div class="lead">形は同じで、大きさだけがちがう図形を<b>相似な図形</b>といい、長さの比を<b>相似比</b>といいます。では、<b>面積の比</b>はどうなるでしょうか。スライダーで確かめましょう。</div>`));
+  widgetArea(h);
+  h.appendChild(H(`<div class="key">相似な図形の面積比は、相似比の「2乗」に等しい。　相似比 a：b ⇒ 面積比 a²：b²</div>`));
+  h.appendChild(H(`<div class="method">🔰 <b>この教材の考え方</b>：面積を求めるときは、<b>いちばん小さい図形を「1」</b>（または 2 や 4 など、分数にならない数）にして、<b>そのとなりの図形から少しずつ</b>考えます。図の下にならぶ□の数（「○個分」）を見ながら進めましょう。</div>`));
+ },
+ ex:[
+  {ex:bowP({a:1,b:3,S:4}),pr:[bowP({a:1,b:2,S:3}),bowP({a:1,b:4,S:2})],ck:[bowP({a:1,b:3,S:27,given:'cd'}),bowP({a:3,b:2,S:18})]},
+  {ex:trapP({m:1,n:2,S:4}),pr:[trapP({m:1,n:1,S:5}),trapP({m:1,n:3,S:2})],ck:[trapP({m:2,n:1,S:16}),trapP({m:1,n:2,S:24,given:'trap'})]}
+ ],
+ jj:[bowP({a:2,b:3,S:6}),trapP({m:3,n:2,S:18}),tripleP({S:3}),trapP({m:1,n:1,S:6}),tripleP({S:12})]
+},
+{id:'c2',title:'② 相似な立体の表面積',
+ intro:h=>{
+  h.appendChild(H(`<div class="lead">立体の<b>表面積</b>は「面」の面積を合わせたものです。1つ1つの面は相似な図形なので、面積は 2乗の比になります。</div>`));
+  widgetSurface(h);
+  h.appendChild(H(`<div class="key">相似な立体の表面積の比は、相似比の「2乗」に等しい。</div>`));
+ },
+ ex:[
+  {ex:solidP({kind:'area',shape:'cyl',a:1,b:2,S:25,pi:true}),pr:[solidP({kind:'area',shape:'pyr',a:1,b:3,S:6}),solidP({kind:'area',shape:'sphere',a:1,b:2,S:10,pi:true})],
+   ck:[solidP({kind:'area',shape:'cube',a:2,b:5,S:12}),solidP({kind:'area',shape:'cone',a:3,b:4,S:64,given:'big'})]}
+ ],
+ jj:[solidP({kind:'area',shape:'pyr',a:2,b:3,S:8}),solidP({kind:'area',shape:'cone',a:3,b:5,S:27,pi:true}),solidP({kind:'area',shape:'sphere',a:2,b:5,S:48,pi:true})]
+},
+{id:'c3',title:'③ 相似な立体の体積',
+ intro:h=>{
+  h.appendChild(H(`<div class="lead">体積は「たて・よこ・高さ」の3方向に広がります。3方向とも k 倍になるので、体積は k を 3回かけた数（<b>3乗</b>）の比になります。</div>`));
+  widgetVolume(h);
+  h.appendChild(H(`<div class="key">相似な立体の体積比は、相似比の「3乗」に等しい。　相似比 a：b ⇒ 体積比 a³：b³</div>`));
+  h.appendChild(H(`<div class="method">🔰 <b>円すいの器の問題</b>は、水が入っている部分（ア）と、器全体が相似になります。ア を「1」とすると全体は 2³＝8 なので、あと入る水（イ）は 8−1＝<b>7</b>。となりの図形から少しずつ考えましょう。</div>`));
+ },
+ ex:[
+  {ex:solidP({kind:'vol',shape:'cone',a:2,b:3,S:6,pi:true}),pr:[solidP({kind:'vol',shape:'cone',a:1,b:2,S:5,pi:true}),solidP({kind:'vol',shape:'cube',a:1,b:3,S:2})],
+   ck:[solidP({kind:'vol',shape:'cyl',a:2,b:3,S:16}),solidP({kind:'vol',shape:'sphere',a:3,b:5,S:250,given:'big'})]},
+  {ex:waterP({n:1,d:2,V:100,desc:'水面の位置 P は、母線 OA の真ん中（頂点 O から全体の高さの半分）です。'}),
+   pr:[waterP({n:1,d:2,V:50,desc:'水は、母線の真ん中のところまで入っています。'}),waterP({n:1,d:3,V:20,desc:'水は、頂点 O から全体の高さの 1/3 の深さまで入っています。'})],
+   ck:[waterP({n:1,d:2,V:24,desc:'水は、母線の真ん中のところまで入っています。'}),waterP({n:2,d:3,V:540,given:'total',desc:'水は、頂点 O から全体の高さの 2/3 の深さまで入れました。'})]}
+ ],
+ jj:[waterP({n:1,d:2,V:200,desc:'水は、母線 OA の真ん中のところまで入っています。'}),cone3P(),solidP({kind:'vol',shape:'cone',a:2,b:5,S:16,pi:true})]
+},
+{id:'c4',title:'④ 応用(1)　面積の比と、となりの図形から考える',
+ intro:h=>{
+  h.appendChild(H(`<div class="lead">三角形がいくつも重なった図では、<b>高さが等しい三角形の面積比＝底辺の比</b>を使って、小さい図形から順に数を決めていきます。</div>`));
+  widgetHeight(h);
+  h.appendChild(H(`<div class="key">【重要】いちばん小さな面積を「1」（か 2、3）とおき、<b>となりの図形</b>と比べて数を当てはめていく。</div>`));
+ },
+ ex:[
+  {ex:bdP({m:2,n:1,p:1,q:1,given:['AEC',10],ask:'ABD'}),pr:[bdP({m:3,n:1,p:1,q:2,given:['AEC',5],ask:'ABD'}),bdP({m:1,n:3,p:2,q:1,given:['AEC',8],ask:'ABD'})],
+   ck:[bdP({m:2,n:3,p:1,q:2,given:['AEC',6],ask:'ABD'}),bdP({m:2,n:1,p:1,q:1,given:['EDC',10],ask:'ABD'})]},
+  {ex:crossP({k:1,X:'P',given:['DFE',10],ask:'ABC'}),pr:[crossP({k:1,given:['DFE',4],ask:'ABC'}),crossP({k:1,given:['DFE',5],ask:'FBC'})],
+   ck:[crossP({k:1,given:['DFB',14],ask:'ABC'}),crossP({k:1,given:['ABC',60],ask:'DFE'})]}
+ ],
+ jj:[crossP({k:1,given:['DFE',10],ask:'DBCE'}),crossP({k:2,given:['DFE',10],ask:'FBC'}),crossP({k:2,given:['DFE',10],ask:'ADE'}),crossP({k:1,given:['DFE',15],ask:'ADE'}),crossP({k:2,given:['DFE',15],ask:'FBC'})]
+},
+{id:'c5',title:'⑤ 応用(2)　長方形・平行四辺形と相似',
+ intro:h=>{
+  h.appendChild(H(`<div class="lead">長方形や平行四辺形の問題は、まず <b>対辺（向かい合う辺）</b> に目をつけます。平行な辺があれば相似な三角形が見つかります。</div>`));
+  widgetRect(h);
+  h.appendChild(H(`<div class="key">【重要】① <b>対辺</b>を考える。② 小さな三角形の面積を 1（か 2、3）とし、<b>となりの図形</b>の面積を考える。</div>`));
+ },
+ ex:[
+  {ex:rectP({k:1,given:['DFE',10],ask:'FBCE'}),pr:[rectP({k:1,given:['DFE',6],ask:'FBCE'}),rectP({k:2,given:['DFE',2],ask:'ABF'})],
+   ck:[rectP({k:1,given:['DFE',5],ask:'RECT'}),rectP({k:3,given:['ABF',32],ask:'FBCE'})]},
+  {ex:paraP({u:3,v:2,X:'E',Y:'F',given:['ABCD',50],ask:'XCY'}),pr:[paraP({u:1,v:1,given:['ABCD',40],ask:'XCY'}),paraP({u:2,v:1,given:['ABCD',60],ask:'XCY'})],
+   ck:[paraP({u:3,v:1,given:['ABCD',48],ask:'XCY'}),paraP({u:3,v:2,given:['ABCD',60],ask:'ABX'})]}
+ ],
+ jj:[rectP({k:2,given:['DFE',50],ask:'ABF'}),rectP({k:2,given:['DFE',50],ask:'FBCE'}),rectP({k:1,given:['DFE',15],ask:'FBCE'}),
+     paraP({u:2,v:1,X:'F',Y:'E',given:['XCY',10],ask:'AXCD'}),paraP({u:3,v:2,X:'F',Y:'E',given:['XCY',8],ask:'AXCD'})]
+},
+{id:'c6',title:'⑥ 応用(3)　回転体・立方体の切断',
+ intro:h=>{
+  h.appendChild(H(`<div class="lead">台形を回転させた「円すい台」や、立方体を切った「三角すい台」は、<b>辺を延ばして大きな円すい（三角すい）をつくり</b>、<b>相似な小さい立体を引く</b>と体積が求められます。</div>`));
+  widgetFrustum(h);
+  h.appendChild(H(`<div class="key">台（円すい台・三角すい台）の体積＝大きい立体 − 小さい立体。相似比が 1：2 なら、小：台＝<b>1：7</b>。</div>`));
+ },
+ ex:[
+  {ex:rotP({rs:3,q:2,dc:8}),pr:[rotP({rs:2,q:2,dc:3}),rotP({rs:3,q:3,dc:6})],ck:[rotP({rs:2,q:3,dc:6}),rotP({rs:3,q:2,dc:4})]},
+  {ex:cutP({s:6,ask:'frustum'}),pr:[cutP({s:6,ask:'other'}),cutP({s:12,ask:'other'})],ck:[cutP({s:6,ask:'whole'}),cutP({s:18,ask:'whole'})]}
+ ],
+ jj:[rotP({rs:4,q:2,dc:9}),rotP({rs:2,q:2,dc:6,axis:'AB'}),cutP({s:12,ask:'frustum'}),cutP({s:18,ask:'frustum'})]
+}
+];
+
+const TEST=[
+ simple('相似比が 2：5 の相似な2つの図形があります。面積比はどれですか。',['4：25','2：5','8：125','4：10'],['面積比は相似比の 2乗です。','2²：5²＝<b>4：25</b>']),
+ bowP({a:3,b:5,S:18}),
+ solidP({kind:'area',shape:'cone',a:2,b:3,S:20}),
+ simple('体積比が 8：125 の相似な2つの立体があります。相似比はどれですか。',['2：5','8：125','4：25','2：25'],['体積比は相似比の 3乗です。','8＝2³、125＝5³ なので、相似比は <b>2：5</b>。']),
+ solidP({kind:'vol',shape:'pyr',a:2,b:3,S:40}),
+ waterP({n:1,d:2,V:30,desc:'水は、母線の真ん中のところまで入っています。'}),
+ trapP({m:2,n:3,S:8}),
+ crossP({k:1,given:['DFE',7],ask:'ABC'}),
+ rectP({k:1,given:['DFE',3],ask:'FBCE'}),
+ rotP({rs:3,q:3,dc:4})
+];
+
+/* ===== 組み立て ===== */
+(function(){
+  const main=$('#main'),nav=$('#nav');
+  CH.forEach(ch=>{
+    nav.appendChild(H(`<a href="#${ch.id}">${ch.title.split('　')[0]}</a>`));
+    const s=H(`<section class="ch" id="${ch.id}"><h2>${ch.title}</h2></section>`);main.appendChild(s);
+    ch.intro(s);
+    ch.ex.forEach((e,i)=>{
+      const no=(ch.id=='c1'||ch.id=='c4'||ch.id=='c5'||ch.id=='c6')?(i+1):(ch.id=='c2'?3:(i+4));
+      s.appendChild(H(`<h3>例題${no}</h3>`));
+      mountExample(s,e.ex,no);
+      mountGroup(s,`練習（例題${no}と同じ考え方で）`,'pr',e.pr,{lbl:'練習'});
+      mountGroup(s,`確認問題（例題${no}）`,'ck',e.ck,{lbl:'確認'});
+    });
+    mountGroup(s,'実践演習','jj',ch.jj,{lbl:'演習'});
+  });
+  nav.appendChild(H('<a href="#test">総合確認</a>'));
+  const t=H('<section class="ch" id="test"><h2>総合確認テスト</h2><div class="lead">まとめのテストです。一回で正解した数で合格（8割以上）を判定します。合格すると花吹雪が出ます。</div></section>');
+  main.appendChild(t);mountTest(t,TEST);
+  bumpProg();
+})();
+</script></body></html>
