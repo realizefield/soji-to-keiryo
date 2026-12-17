@@ -74,6 +74,28 @@ canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:99}
 footer{text-align:center;color:#667;font-size:13px;padding:20px}
 @media(max-width:600px){body{font-size:16px}header h1{font-size:24px}}
 </style>
+<style>
+.vx{margin:8px 0 10px;border:2px solid #f5a3c7;border-radius:16px;background:linear-gradient(135deg,#fff0f6,#fff9db);padding:10px 12px;position:relative}
+.vx .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.vx .ava{width:40px;height:40px;border-radius:50%;background:#e64980;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:11.5px;letter-spacing:-.05em;flex:0 0 auto;box-shadow:0 2px 0 #a61e4d}
+.vx.play .ava{animation:vxbob .5s ease-in-out infinite alternate}
+@keyframes vxbob{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+.vx .ttl{font-weight:700;color:#a61e4d;font-size:15px}
+.vx button{font:inherit;font-size:14px;border:none;border-radius:999px;padding:5px 12px;cursor:pointer;background:#e64980;color:#fff;box-shadow:0 2px 0 #a61e4d}
+.vx button.g{background:#fff;color:#a61e4d;border:1px solid #f5a3c7;box-shadow:none}
+.vx button:active{transform:translateY(2px);box-shadow:none}
+.vx .dots{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.vx .dots i{width:9px;height:9px;border-radius:50%;background:#fcc2d7;cursor:pointer}
+.vx .dots i.on{background:#e64980;transform:scale(1.3)}
+.vx .bub{display:none;margin-top:8px;background:#fff;border-radius:12px;padding:8px 12px;border:1px solid #fcc2d7;font-size:15.5px;line-height:1.8;min-height:3.6em}
+.vx.open .bub{display:block}
+.vx .bub.pop{animation:vxpop .35s cubic-bezier(.3,1.6,.6,1)}
+@keyframes vxpop{from{transform:scale(.85);opacity:.2}to{transform:scale(1);opacity:1}}
+.vx .bub .rest{color:#c9ced6}
+.vx .bar{height:4px;background:#fcc2d7;border-radius:2px;margin-top:6px;overflow:hidden}
+.vx .bar b{display:block;height:100%;width:0;background:#e64980}
+.vx .cr{font-size:11px;color:#868e96;text-align:right;margin-top:4px}
+</style>
 </head>
 <body>
 <header>
@@ -781,4 +803,50 @@ const TEST=[
   main.appendChild(t);mountTest(t,TEST);
   bumpProg();
 })();
-</script></body></html>
+</script><script>
+(function(){
+const VX=[{"u":"c1","i":0,"s":[{"act":"s0","sub":"例題1です。ABとDCが平行で、AB：DC＝1：3です。△OABの面積が4㎡のとき、△OCDの面積を求めます。","a":"c1-0-0.mp3"},{"act":"s1","sub":"まず、相似な三角形を見つけます。ABとDCが平行なので、錯角が等しくなります。2組の角が等しいので、△OABと△OCDは相似です。","a":"c1-0-1.mp3"},{"act":"s2","sub":"相似比は、対応する辺の比なので、AB：DC＝1：3です。","a":"c1-0-2.mp3"},{"act":"s3","sub":"面積は、たてと横の両方が3倍になるので、3×3で9倍になります。つまり、面積比は相似比の2乗で、1²：3²＝1：9です。","a":"c1-0-3.mp3"},{"act":"s4","sub":"ここで、いちばん小さい△OABを「1」とします。すると、△OCDは9個分です。図の下の四角の数を見てください。","a":"c1-0-4.mp3"},{"act":"s5","sub":"△OABの4㎡が1個分なので、1個分は4㎡です。","a":"c1-0-5.mp3"},{"act":"s6","sub":"△OCDは9個分なので、9×4で36㎡です。","a":"c1-0-6.mp3"}]},{"u":"c1","i":1,"s":[{"act":"s0","sub":"例題2です。DEとBCが平行で、AD：DB＝1：2です。△ADEの面積が4㎡のとき、台形DBCEの面積を求めます。","a":"c1-1-0.mp3"},{"act":"s1","sub":"DEとBCが平行なので、同位角が等しくなり、△ADEと△ABCは相似です。","a":"c1-1-1.mp3"},{"act":"s2","sub":"ここが大切なところです。相似比は、ADとDBではなく、ADと全体のABでくらべます。ABは1＋2で3にあたるので、相似比はAD：AB＝1：3です。","a":"c1-1-2.mp3"},{"act":"s3","sub":"面積比は相似比の2乗なので、1²：3²＝1：9です。","a":"c1-1-3.mp3"},{"act":"s4","sub":"△ADEを「1」とすると、△ABCは9個分です。台形DBCEは、大きい三角形から小さい三角形をとりのぞいた部分なので、9－1で8個分です。","a":"c1-1-4.mp3"},{"act":"s5","sub":"△ADEの4㎡が1個分なので、1個分は4㎡です。","a":"c1-1-5.mp3"},{"act":"s6","sub":"台形DBCEは8個分なので、8×4で32㎡です。","a":"c1-1-6.mp3"}]},{"u":"c2","i":0,"s":[{"act":"s0","sub":"例題3です。相似な円柱PとP′があり、相似比は1：2です。Pの表面積が25π㎠のとき、P′の表面積を求めます。","a":"c2-0-0.mp3"},{"act":"s1","sub":"相似比は、P：P′＝1：2です。","a":"c2-0-1.mp3"},{"act":"s2","sub":"表面積は、いくつかの面の面積をあわせたものです。1つ1つの面が相似な図形なので、面積と同じように、表面積の比は相似比の2乗になります。1²：2²＝1：4です。","a":"c2-0-2.mp3"},{"act":"s3","sub":"小さいPを「1」とすると、P′は4個分です。","a":"c2-0-3.mp3"},{"act":"s4","sub":"Pの表面積25π㎠が1個分です。","a":"c2-0-4.mp3"},{"act":"s5","sub":"P′は4個分なので、4×25で100π㎠です。πは計算の最後までそのまま残しておきます。","a":"c2-0-5.mp3"}]},{"u":"c3","i":0,"s":[{"act":"s0","sub":"例題4です。相似な円すいPとP′があり、相似比は2：3です。Pの体積が6π㎤のとき、P′の体積を求めます。","a":"c3-0-0.mp3"},{"act":"s1","sub":"相似比は、P：P′＝2：3です。","a":"c3-0-1.mp3"},{"act":"s2","sub":"体積は、たて・よこ・高さの3つの方向に広がっています。3つの方向がどれも同じ倍率になるので、体積比は相似比の3乗です。2³：3³＝8：27です。","a":"c3-0-2.mp3"},{"act":"s3","sub":"今回は、Pを8個分、P′を27個分と考えます。","a":"c3-0-3.mp3"},{"act":"s4","sub":"Pの6π㎤が8個分なので、1個分は6÷8で0.75π㎤です。","a":"c3-0-4.mp3"},{"act":"s5","sub":"P′は27個分なので、27×0.75で20.25π㎤です。","a":"c3-0-5.mp3"}]},{"u":"c3","i":1,"s":[{"act":"s0","sub":"例題5です。頂点Oを下にした円すいの形の器に、深さの半分まで水が入っていて、水の体積は100㎤です。あと何㎤入れると、いっぱいになるかを求めます。","a":"c3-1-0.mp3"},{"act":"s1","sub":"水が入っている部分アも円すいで、器全体と同じ形なので相似です。高さが半分なので、相似比は1：2です。","a":"c3-1-1.mp3"},{"act":"s2","sub":"体積比は相似比の3乗なので、1³：2³＝1：8です。高さが半分でも、水の量は半分ではないことに気をつけましょう。","a":"c3-1-2.mp3"},{"act":"s3","sub":"水の部分アを「1」とすると、器全体は8個分です。空いている部分イは、8－1で7個分です。","a":"c3-1-3.mp3"},{"act":"s4","sub":"水アの100㎤が1個分なので、1個分は100㎤です。","a":"c3-1-4.mp3"},{"act":"s5","sub":"イは7個分なので、7×100で700㎤です。あと700㎤入れると、いっぱいになります。","a":"c3-1-5.mp3"}]},{"u":"c4","i":0,"s":[{"act":"s0","sub":"例題1です。BD：DC＝2：1、AE：ED＝1：1です。△AECの面積が10㎠のとき、△ABDの面積を求めます。","a":"c4-0-0.mp3"},{"act":"s1","sub":"△AECと△EDCは、頂点Cが共通で、底辺AEとEDが一直線上にあります。だから高さが等しく、面積の比は底辺の比と同じで、1：1です。","a":"c4-0-1.mp3"},{"act":"s2","sub":"△AECを1個分とすると、△EDCも1個分です。2つをあわせた△ADCは、1＋1で2個分です。","a":"c4-0-2.mp3"},{"act":"s3","sub":"次に、となりの△ABDを考えます。△ABDと△ADCは頂点Aが共通で、高さが等しいので、面積の比はBD：DC＝2：1です。△ADCが2個分なので、△ABDは4個分です。","a":"c4-0-3.mp3"},{"act":"s4","sub":"△AECの10㎠が1個分なので、1個分は10㎠。△ABDは4個分なので、4×10で40㎠です。","a":"c4-0-4.mp3"}]},{"u":"c4","i":1,"s":[{"act":"s0","sub":"例題2です。△ABCで、ABとACの中点をD、Eとし、DCとEBの交点をPとします。△DPEの面積が10㎠のとき、△ABCの面積を求めます。","a":"c4-1-0.mp3"},{"act":"s1","sub":"DとEは中点なので、中点連結定理より、DEとBCは平行で、DE：BC＝1：2です。","a":"c4-1-1.mp3"},{"act":"s2","sub":"DEとBCが平行なので、△DPEと△CPBは相似で、相似比は1：2です。だから、DP：PC＝1：2、EP：PB＝1：2になります。","a":"c4-1-2.mp3"},{"act":"s3","sub":"いちばん小さい△DPEを「1」とします。となりの△EPCは、頂点Eが共通で、底辺の比がDP：PC＝1：2なので、2個分です。同じように、△DPBも2個分です。","a":"c4-1-3.mp3"},{"act":"s4","sub":"△PBCは、△EPCと頂点Cが共通で、底辺の比がEP：PB＝1：2なので、2の2倍で4個分です。","a":"c4-1-4.mp3"},{"act":"s5","sub":"EはACの中点なので、△ADEと△DECは面積が等しくなります。△DECは1＋2で3個分なので、△ADEも3個分です。","a":"c4-1-5.mp3"},{"act":"s6","sub":"全部をたすと、△ABCは、3＋1＋2＋2＋4で12個分です。","a":"c4-1-6.mp3"},{"act":"s7","sub":"△DPEの10㎠が1個分なので、△ABCは12×10で120㎠です。","a":"c4-1-7.mp3"}]},{"u":"c5","i":0,"s":[{"act":"s0","sub":"例題1です。長方形ABCDで、DE：EC＝1：1です。AEとBDの交点をFとします。△DFEの面積が10㎠のとき、四角形FBCEの面積を求めます。","a":"c5-0-0.mp3"},{"act":"s1","sub":"長方形の向かい合う辺は、平行で長さが等しくなります。DEを1とすると、DCもABも2です。DEとABが平行なので、△DFEと△BFAは相似です。","a":"c5-0-1.mp3"},{"act":"s2","sub":"相似比はDE：BA＝1：2です。だから、DF：FB＝1：2、EF：FA＝1：2です。","a":"c5-0-2.mp3"},{"act":"s3","sub":"いちばん小さい△DFEを「1」とします。△DAFは、頂点Dが共通で、底辺の比がEF：FA＝1：2なので、2個分です。","a":"c5-0-3.mp3"},{"act":"s4","sub":"△ABFは、△DAFと頂点Aが共通で、底辺の比がDF：FB＝1：2なので、2×2で4個分です。","a":"c5-0-4.mp3"},{"act":"s5","sub":"△ABDは2＋4で6個分です。長方形は対角線で2等分されるので、△DBCも6個分です。四角形FBCEは、6から△DFEの1をひいて、5個分です。","a":"c5-0-5.mp3"},{"act":"s6","sub":"△DFEの10㎠が1個分なので、四角形FBCEは5×10で50㎠です。","a":"c5-0-6.mp3"}]},{"u":"c5","i":1,"s":[{"act":"s0","sub":"例題2です。平行四辺形ABCDで、BE：EC＝3：2です。AEを延ばした線とDCを延ばした線の交点をFとします。平行四辺形の面積が50㎠のとき、△ECFの面積を求めます。","a":"c5-1-0.mp3"},{"act":"s1","sub":"平行四辺形の向かい合う辺ABとDCは平行です。だから錯角が等しく、△ABEと△FCEは相似です。相似比はBE：EC＝3：2です。","a":"c5-1-1.mp3"},{"act":"s2","sub":"面積比は相似比の2乗で、3²：2²＝9：4です。","a":"c5-1-2.mp3"},{"act":"s3","sub":"次に、ADとBCも平行なので、△FCEと△FDAも相似です。ADはBCと同じ長さで5にあたるので、相似比は2：5、面積比は4：25です。","a":"c5-1-3.mp3"},{"act":"s4","sub":"△ECFが4個分なら、△FADは25個分です。四角形AECDは、△FADから△ECFをとりのぞいて、25－4で21個分です。","a":"c5-1-4.mp3"},{"act":"s5","sub":"平行四辺形ABCDは、△ABEの9個分と、四角形AECDの21個分をあわせて、30個分です。","a":"c5-1-5.mp3"},{"act":"s6","sub":"50㎠が30個分なので、1個分は5/3㎠です。△ECFは4個分なので、4×5/3で20/3㎠です。","a":"c5-1-6.mp3"}]},{"u":"c6","i":0,"s":[{"act":"s0","sub":"例題1です。台形ABCDを、辺DCを軸にして1回転させてできる立体の体積を求めます。AD＝3cm、BC＝6cm、DC＝8cmです。","a":"c6-0-0.mp3"},{"act":"s1","sub":"この立体は、上が切り取られた円すいの形です。そこで、辺ABを延ばして、軸との交点をOとします。すると大きな円すいができ、求める立体は、大きい円すいから小さい円すいをひいたものと考えられます。","a":"c6-0-1.mp3"},{"act":"s2","sub":"ADとBCは平行なので、△OADと△OBCは相似です。相似比はAD：BC＝3：6＝1：2なので、OD：OC＝1：2。ODとDCは同じ長さになり、ODは8cmです。","a":"c6-0-2.mp3"},{"act":"s3","sub":"小さい円すいの体積は、1/3×π×3²×8で、24π㎤です。","a":"c6-0-3.mp3"},{"act":"s4","sub":"2つの円すいは相似で、相似比は1：2なので、体積比は1：8です。小さい円すいを「1」とすると、大きい円すいは8個分、求める立体は8－1で7個分です。","a":"c6-0-4.mp3"},{"act":"s5","sub":"1個分が24π㎤なので、7×24πで168π㎤です。","a":"c6-0-5.mp3"}]},{"u":"c6","i":1,"s":[{"act":"s0","sub":"例題2です。1辺6cmの立方体を、4点P、Q、E、Gを通る平面で切ります。PとQは、ABとBCの中点です。三角すい台PBQ-EFGの体積を求めます。","a":"c6-1-0.mp3"},{"act":"s1","sub":"EPとGQとFBを延ばすと、1つの点Oで交わります。三角すい台は、大きい三角すいO-EFGから、小さい三角すいO-PBQをとりのぞいた形です。","a":"c6-1-1.mp3"},{"act":"s2","sub":"PはABの中点なので、PB：EF＝1：2です。だから、OBとBFは同じ長さになり、OBは6cmです。","a":"c6-1-2.mp3"},{"act":"s3","sub":"小さい三角すいO-PBQは、底面の△PBQが3×3÷2で4.5㎠、高さOBが6cmです。体積は、1/3×4.5×6で9㎤です。","a":"c6-1-3.mp3"},{"act":"s4","sub":"2つの三角すいは相似で、相似比は1：2なので、体積比は1：8です。小さい三角すいを「1」とすると、三角すい台は8－1で7個分です。","a":"c6-1-4.mp3"},{"act":"s5","sub":"1個分が9㎤なので、7×9で63㎤です。","a":"c6-1-5.mp3"}]}];
+function attach(card,STEPS){
+  if(card._vxa)return;card._vxa=1;
+  const box=document.createElement('div');box.className='vx';
+  box.innerHTML=`<div class="top"><div class="ava">めたん</div><span class="ttl">音声で解説（例題）</span>
+  <button data-p>▶ 解説を聞く</button><button class="g" data-b>◀ 前</button><button class="g" data-n>次 ▶</button>
+  <span class="dots">${STEPS.map((_,i)=>`<i data-i="${i}"></i>`).join('')}</span></div>
+  <div class="bub"></div><div class="bar"><b></b></div><div class="cr">VOICEVOX:四国めたん</div>`;
+  card.querySelector('.q').after(box);
+  const au=new Audio();au.preload='none';
+  const bub=box.querySelector('.bub'),bar=box.querySelector('.bar b'),pb=box.querySelector('[data-p]');
+  const dots=[...box.querySelectorAll('.dots i')];
+  let cur=-1,playing=false;
+  const showSteps=n=>{const rs=card.querySelector('.rs'),nx=card.querySelector('.nx');if(!rs||!nx)return;rs.click();for(let i=0;i<n;i++)nx.click();};
+  function stateTo(k){for(let i=k;i>=0;i--){const m=/^s(\d+)/.exec(STEPS[i].act);if(m){showSteps(+m[1]);return;}}showSteps(0);}
+  const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  function show(k,part){const t=STEPS[k].sub,n=Math.round(t.length*part);bub.innerHTML=`${esc(t.slice(0,n))}<span class="rest">${esc(t.slice(n))}</span>`;}
+  function go(k,auto){
+    if(k<0||k>=STEPS.length)return;
+    cur=k;box.classList.add('open');dots.forEach((d,i)=>d.classList.toggle('on',i===k));
+    stateTo(k);bub.classList.remove('pop');void bub.offsetWidth;bub.classList.add('pop');
+    show(k,0);bar.style.width='0';
+    au.src='voice/'+STEPS[k].a;if(STEPS[k+1]){const n=new Audio();n.preload='auto';n.src='voice/'+STEPS[k+1].a;}
+    if(auto){au.play().then(()=>{playing=true;box.classList.add('play');pb.textContent='⏸ 一時停止';}).catch(()=>{show(k,1);});}
+    else show(k,1);
+  }
+  au.addEventListener('timeupdate',()=>{if(!au.duration)return;const r=au.currentTime/au.duration;bar.style.width=(r*100)+'%';show(cur,Math.min(1,r*1.08));});
+  au.addEventListener('ended',()=>{show(cur,1);bar.style.width='100%';
+    if(cur<STEPS.length-1)setTimeout(()=>{if(playing)go(cur+1,true);},600);
+    else{playing=false;box.classList.remove('play');pb.textContent='▶ もう一度聞く';
+      setTimeout(()=>{bub.innerHTML+='<br><b style="color:#a61e4d">→ 下の練習・確認問題を、同じ考え方で解いてみましょう。</b>';},1200);}});
+  pb.addEventListener('click',()=>{
+    if(playing){au.pause();playing=false;box.classList.remove('play');pb.textContent='▶ つづきを聞く';return;}
+    if(cur<0||(au.ended&&cur===STEPS.length-1)){go(0,true);return;}
+    au.play().then(()=>{playing=true;box.classList.add('play');pb.textContent='⏸ 一時停止';}).catch(()=>{});
+  });
+  box.querySelector('[data-b]').addEventListener('click',()=>go(Math.max(0,cur-1),playing));
+  box.querySelector('[data-n]').addEventListener('click',()=>go(Math.min(STEPS.length-1,cur+1),playing));
+  dots.forEach(d=>d.addEventListener('click',()=>go(+d.dataset.i,playing)));
+}
+VX.forEach(it=>{const s=document.getElementById(it.u);if(!s)return;const c=s.querySelectorAll(':scope > .card')[it.i];
+  if(c)attach(c,it.s);else console.warn('vx: not found',it.u,it.i);});
+})();
+</script>
+</body></html>
