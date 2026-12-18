@@ -75,6 +75,45 @@ footer{text-align:center;color:#667;font-size:13px;padding:20px}
 @media(max-width:600px){body{font-size:16px}header h1{font-size:24px}}
 </style>
 <style>
+.vf{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-size:.86em;margin:0 .12em}
+.vf>span{display:block;padding:0 .18em}
+.vf>span:first-child{border-bottom:1.4px solid currentColor}
+</style>
+<script>
+/* 横書きの分数 → 縦型の分数（表示だけ） */
+window.VF=(function(){
+  const U={'½':['1','2'],'⅓':['1','3'],'⅔':['2','3'],'¼':['1','4'],'¾':['3','4']};
+  const NUM='\\d+(?:\\.\\d+)?(?:√\\d+)?|√\\d+';
+  const SL='（('+NUM+')\\/(\\d+|√\\d+)）|('+NUM+')\\/(\\d+|√\\d+)(?![\\d])|([½⅓⅔¼¾])';
+  const RE=new RegExp('(?<![\\w.\\/])(?:'+SL+')','g');
+  const RE2=new RegExp('(?<![\\w.\\/])(?:'+SL+')|(√?\\d+)分の(\\d*√?\\d+|[a-z])','g');
+  const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  const fr=(n,d)=>'<span class="vf"><span>'+esc(n)+'</span><span>'+esc(d)+'</span></span>';
+  function pick(m){
+    if(m[1])return[m[1],m[2]]; if(m[3])return[m[3],m[4]]; if(m[5])return U[m[5]]; return[m[7],m[6]];
+  }
+  function tok(t){const o=[];let i=0,m;RE2.lastIndex=0;
+    while((m=RE2.exec(t))){for(const c of t.slice(i,m.index))o.push(esc(c));const p=pick(m);o.push(fr(p[0],p[1]));i=RE2.lastIndex;}
+    for(const c of t.slice(i))o.push(esc(c));return o;}
+  function part(t,p){const T=tok(t),n=Math.round(T.length*p);return T.slice(0,n).join('')+'<span class="rest">'+T.slice(n).join('')+'</span>';}
+  const SKIP='script,style,svg,textarea,input,select,.katex,.vx,.vf,code,.bd,.dots,#prog,.prog,.score,nav';
+  function conv(root){
+    const w=document.createTreeWalker(root||document.body,NodeFilter.SHOW_TEXT);const L=[];let n;
+    while((n=w.nextNode())){RE.lastIndex=0;if(RE.test(n.nodeValue)&&!(n.parentElement&&n.parentElement.closest(SKIP)))L.push(n);}
+    L.forEach(n=>{const t=n.nodeValue;let h='',i=0,m;RE.lastIndex=0;
+      while((m=RE.exec(t))){h+=esc(t.slice(i,m.index));const p=pick(m);h+=fr(p[0],p[1]);i=RE.lastIndex;}
+      h+=esc(t.slice(i));const s=document.createElement('span');s.innerHTML=h;const f=document.createDocumentFragment();
+      while(s.firstChild)f.appendChild(s.firstChild);n.parentNode.replaceChild(f,n);});
+  }
+  let sch=0;
+  function start(){conv(document.body);
+    new MutationObserver(()=>{if(sch)return;sch=1;requestAnimationFrame(()=>{sch=0;conv(document.body);});})
+      .observe(document.body,{childList:true,subtree:true,characterData:true});}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+  return{tok,part,conv,fr};
+})();
+</script>
+<style>
 .vx{margin:8px 0 10px;border:2px solid #f5a3c7;border-radius:16px;background:linear-gradient(135deg,#fff0f6,#fff9db);padding:10px 12px;position:relative}
 .vx .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .vx .ava{width:40px;height:40px;border-radius:50%;background:#e64980;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:11.5px;letter-spacing:-.05em;flex:0 0 auto;box-shadow:0 2px 0 #a61e4d}
@@ -821,7 +860,7 @@ function attach(card,STEPS){
   const showSteps=n=>{const rs=card.querySelector('.rs'),nx=card.querySelector('.nx');if(!rs||!nx)return;rs.click();for(let i=0;i<n;i++)nx.click();};
   function stateTo(k){for(let i=k;i>=0;i--){const m=/^s(\d+)/.exec(STEPS[i].act);if(m){showSteps(+m[1]);return;}}showSteps(0);}
   const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-  function show(k,part){const t=STEPS[k].sub,n=Math.round(t.length*part);bub.innerHTML=`${esc(t.slice(0,n))}<span class="rest">${esc(t.slice(n))}</span>`;}
+  function show(k,part){bub.innerHTML=VF.part(STEPS[k].sub,part);}
   function go(k,auto){
     if(k<0||k>=STEPS.length)return;
     cur=k;box.classList.add('open');dots.forEach((d,i)=>d.classList.toggle('on',i===k));
